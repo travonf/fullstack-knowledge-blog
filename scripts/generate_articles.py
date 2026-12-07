@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""生成「技术栈全书」：10 卷、每卷 4 编、每编 5 章，共 200 章，并重写导航。
+"""生成「技术栈全书」：按 BOOKS 逐卷生成，每卷 4 编、每编 5 章，并重写导航。
 
 每卷是一本独立教材：有扉页、目录、知识地图、实验环境、术语表；
 每章按「定位—模型—机制—权衡—示例—故障—实验—练习—术语—延伸」展开。
@@ -18,7 +18,7 @@ README_PATH = ROOT / "README.md"
 CSS = DOCS / "assets" / "css" / "extra.css"
 DATE = "2026-12-07"
 
-NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
+NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"]
 PART_NAMES = ["第一编", "第二编", "第三编", "第四编"]
 
 
@@ -545,6 +545,57 @@ BOOKS = [
        ("第四编 · 韧性与治理", [
           "容量、限流与排队", "故障注入与演练", "多可用区与容灾",
           "事故响应与沟通", "无责复盘与持续改进"])]),
+    V("XI", "ai", "人工智能系统", "从数据表示到模型服务",
+      "把表示学习、模型结构、训练基础设施、推理服务、检索增强、评测与治理放在同一条链路上，解释智能系统如何被训练、被部署、被观测，以及效果问题为什么常常来自数据与反馈闭环，而不是某一个模型。",
+      "表示学习、模型结构、训练系统、推理服务、RAG 与 Agent、评测与安全治理",
+      "人工智能系统的核心是可微分计算与反馈闭环：数据被映射为向量，梯度沿计算图回传并更新参数，训练产物固化成权重，推理运行时把权重转成可调用的预测，再由评测与反馈决定下一轮数据和参数如何变化；每一段都同时引入算力开销、状态归属与漂移风险。",
+      "原始数据 → 向量表示 → 计算图 → 参数更新 → 模型权重 → 推理运行时 → 服务接口 → 反馈与评测 → 再训练",
+      ["表示与边界", "状态与参数", "路径与算力", "失败与漂移", "观测与成本"],
+      [("批大小", "单次参数更新所见的样本数", "大批梯度更稳，显存与步间延迟上升"),
+       ("学习率", "每次沿梯度更新参数的步长", "过大易发散，过小收敛慢"),
+       ("上下文长度", "模型单次可注意的历史 token 数", "长上下文能力强，KV 缓存与算力开销陡增"),
+       ("参数量", "权重矩阵中可学习标量的规模", "容量大表达强，训练与推理成本同步上升"),
+       ("精度格式", "权重与激活的数值表示位宽", "低精度省显存，可能损失数值稳定性"),
+       ("并发批上限", "推理服务同时合并的请求数", "大批吞吐高，单请求尾延迟上升")],
+      ["# 观察 {topic} 的张量形状与设备\n{tool} -c 'import torch; x = torch.randn(2, 3); print(x.shape, x.device)'\nprintf 'layer={layer}\\n'",
+       "# 记录 {topic} 的训练证据\n{tool} --logdir runs --port 6006 &\npython train.py --log-every 10\nprintf 'topic={topic}\\n'",
+       "# 检查 {topic} 的算力占用\n{tool} --query-gpu=memory.used,utilization.gpu --format=csv\ntail -20 train.log",
+       "# 对比 {topic} 的导出与推理\npython export.py --out model.onnx\n{tool} -i model.onnx --list-ops\nprintf 'layer={layer}\\n'",
+       "# 以 {topic} 为中心记录服务端指标\npython -m vllm.entrypoints.openai.api_server --model model &\ncurl -s localhost:8000/metrics | grep -E 'tokens|latency' | head"],
+      ["把离线准确率当唯一结论；分布漂移、类别不平衡与代价敏感场景会改变判断。",
+       "认为参数量越大越好；数据质量、算力预算与推理延迟同样是约束条件。",
+       "把训练环境当推理环境；批大小、精度与算子实现不同，数值结果可能不一致。",
+       "忽略数据泄漏；训练集混入测试信息会让离线指标虚高。",
+       "把模型输出当事实；检索证据、工具调用与置信度必须可追溯。"],
+      ["固定随机种子，用 {tool} 记录 {topic} 在三个批大小下的损失曲线与显存占用，解释差异。",
+       "改变 {layer} 的精度格式，比较吞吐、显存与输出分布，写出可证伪的结论。",
+       "为同一模型构造连续批处理与单请求两条路径，记录 P50/P95 延迟与 GPU 利用率。",
+       "故意在训练集中注入重复样本，观察 {topic} 的离线指标与线上反馈如何背离。",
+       "搭建最小检索增强链路，用 {tool} 追踪一次查询从检索到生成的证据链，标出失败可定位点。"],
+      [("张量", "多维数组形式的数值对象，是计算图的基本数据单元"),
+       ("梯度", "损失函数对参数的偏导，指示参数更新方向"),
+       ("反向传播", "沿计算图从输出回传梯度，计算各参数导数"),
+       ("注意力", "按相关性对序列中不同位置加权聚合的机制"),
+       ("检查点", "训练中保存的权重与优化器状态快照"),
+       ("KV 缓存", "自回归解码时复用的历史键张量与值张量"),
+       ("量化", "用更低位宽表示权重或激活以压缩与加速"),
+       ("分布漂移", "线上数据分布偏离训练分布导致效果下降")],
+      ["torch", "nvidia-smi", "tensorboard", "onnxruntime", "vllm"],
+      ["会写 Python 并读过基础线性代数", "了解概率与导数的基本含义", "跑过至少一个命令行程序", "知道 GPU 显存与主存的区别"],
+      ["能画出从数据到训练再到推理的完整链路", "能解释参数、梯度、权重与检查点的状态归属",
+       "能设计训练与推理的算力、显存与延迟权衡实验", "能为模型服务设计评测、回滚与漂移监控"],
+      [("第一编 · 表示与学习基础", [
+          "向量、张量与嵌入空间", "损失函数与目标建模", "梯度下降与优化器",
+          "反向传播与计算图", "泛化、正则与过拟合"]),
+       ("第二编 · 模型结构与训练", [
+          "全连接、卷积与序列建模", "注意力机制与 Transformer", "预训练目标与微调",
+          "参数高效微调与适配器", "扩散模型与生成式结构"]),
+       ("第三编 · 训练系统与数据", [
+          "数据管线、清洗与标注", "GPU、算子与显存层次", "数据并行、张量并行与流水并行",
+          "混合精度、优化器状态与显存预算", "检查点、容错训练与续跑"]),
+       ("第四编 · 推理、评测与治理", [
+          "推理引擎与 KV 缓存", "量化、蒸馏与服务化", "连续批处理、调度与容量",
+          "RAG、工具调用与 Agent 编排", "评测、对齐、安全与漂移治理"])]),
 ]
 
 for book in BOOKS:
@@ -562,6 +613,22 @@ def flat_chapters(book):
 
 def ch_link(book, n):
     return f"{book['key']}/ch{n:02d}.md"
+
+
+def site_stats():
+    return {
+        "books": len(BOOKS),
+        "parts": sum(len(b["parts"]) for b in BOOKS),
+        "chapters": sum(len(flat_chapters(b)) for b in BOOKS),
+    }
+
+
+def fill_marks(text):
+    """把模板里的数量标记换成当前卷/编/章的真实数量，避免新增卷后文案漂移。"""
+    s = site_stats()
+    return (text.replace("@BOOKS@", str(s["books"]))
+                .replace("@PARTS@", str(s["parts"]))
+                .replace("@CHAPTERS@", str(s["chapters"])))
 
 
 def render_nav():
@@ -590,7 +657,7 @@ def render_nav():
 CONFIG_HEADER = """# 技术栈全书 · 分卷系统教程
 
 site_name: 技术栈全书 | 分卷系统教程
-site_description: 覆盖计算机系统、网络、存储、虚拟化、数据库、中间件、容器、前后端工程与可靠性治理的分卷教材
+site_description: 覆盖计算机系统、网络、存储、虚拟化、数据库、中间件、容器、前后端工程、人工智能与可靠性治理的分卷教材
 site_author: 技术栈全书编委会
 site_url: ""
 copyright: "技术栈全书 · 示例用于建立系统理解，生产使用请以官方文档与实际环境为准"
@@ -898,7 +965,7 @@ status: new
 
 CATALOG = """---
 title: 书库总目
-description: 技术栈全书十卷、四十编、二百章的完整目录与依赖关系
+description: 技术栈全书 @BOOKS@ 卷、@PARTS@ 编、@CHAPTERS@ 章的完整目录与依赖关系
 date: 2026-12-07
 tags:
   - 站内
@@ -907,9 +974,9 @@ tags:
 
 # 书库总目
 
-这里不是「一个 Web 应用的全栈链路」，而是把现代计算系统拆成十条互相支撑的技术栈。每卷独立成书，按「编—章—节」组织；卷与卷之间通过依赖图连接。
+这里不是「一个 Web 应用的全栈链路」，而是把现代计算系统拆成 @BOOKS@ 条互相支撑的技术栈。每卷独立成书，按「编—章—节」组织；卷与卷之间通过依赖图连接。
 
-## 十卷总览
+## @BOOKS@ 卷总览
 
 | 卷 | 技术栈 | 回答的核心问题 | 入口 |
 | --- | --- | --- | --- |
@@ -919,7 +986,7 @@ tags:
 
 {catalog_diagram}
 
-这张图表示的不是学习先后顺序，而是「上层机制依赖下层提供什么保证」；虚线表示横切所有卷的治理约束。例如数据库依赖存储系统的持久性，中间件依赖网络的超时与部分失败语义，容器依赖操作系统与虚拟化的资源边界，可靠性治理则横切所有卷。
+这张图表示的不是学习先后顺序，而是「上层机制依赖下层提供什么保证」；虚线表示横切所有卷的治理约束。人工智能卷同时依赖存储与数据库提供数据、依赖容器提供算力调度、依赖网络提供服务入口，因此被画在下层机制与治理层之间。例如数据库依赖存储系统的持久性，中间件依赖网络的超时与部分失败语义，容器依赖操作系统与虚拟化的资源边界，可靠性治理则横切所有卷。
 
 ## 按编查阅
 
@@ -935,6 +1002,7 @@ tags:
 | 前端工程师 | 网络 → 前端 → 后端 → 容器 → 可靠性 | 渲染管线、产物交付、水合与体验指标 |
 | 数据工程师 | 存储 → 系统 → 数据库 → 中间件 → 容器 | 数据布局、日志、复制、回放与一致性 |
 | 安全工程师 | 系统 → 网络 → 可靠性 → 容器 → 中间件 | 信任边界、身份、供应链与最小权限 |
+| AI / 机器学习工程师 | 系统 → 存储 → 数据库 → 容器 → 人工智能 → 可靠性 | 数据管线、显存与算力、训练状态、推理服务与漂移治理 |
 
 更细的卷间跳转见 [阅读路径](learning-path.md)。
 
@@ -951,7 +1019,7 @@ tags:
 
 HOME = """---
 title: 首页
-description: 技术栈全书：计算机系统、网络、存储、虚拟化、数据库、中间件、容器、前端、后端与可靠性治理的分卷教材
+description: 技术栈全书：计算机系统、网络、存储、虚拟化、数据库、中间件、容器、前端、后端、人工智能与可靠性治理的分卷教材
 date: 2026-12-07
 tags:
   - 站内
@@ -961,11 +1029,11 @@ tags:
 <div class="lz-hero" markdown="1">
 # 技术栈全书
 
-## 不是「全栈速成」，而是十条技术栈的系统拆解
+## 不是「全栈速成」，而是 @BOOKS@ 条技术栈的系统拆解
 
-从机器指令、网络包、磁盘块、虚拟机、查询计划，一路写到组件状态、服务不变量、容器编排与线上治理。每卷独立成书，按编和章组织。
+从机器指令、网络包、磁盘块、虚拟机、查询计划，一路写到组件状态、服务不变量、容器编排、模型训练与推理服务，再到线上治理。每卷独立成书，按编和章组织。
 
-<span class="lz-meta">10 卷 · 40 编 · 200 章 · 按书编写</span>
+<span class="lz-meta">@BOOKS@ 卷 · @PARTS@ 编 · @CHAPTERS@ 章 · 按书编写</span>
 </div>
 
 ## 这套书解决什么问题
@@ -975,7 +1043,7 @@ tags:
 | 维度 | 旧版 | 现在 |
 | --- | --- | --- |
 | 组织单位 | 单篇入门短文 | 卷 → 编 → 章 → 节 |
-| 覆盖范围 | Web 请求链 | 计算、网络、存储、虚拟化、数据、中间件、容器、前后端、治理 |
+| 覆盖范围 | Web 请求链 | 计算、网络、存储、虚拟化、数据、中间件、容器、前后端、人工智能、治理 |
 | 内容深度 | 类比 + 最小例子 | 心智模型 + 机制拆解 + 参数权衡 + 故障模式 + 实验 |
 | 阅读方式 | 线性列表 | 每卷独立目录，卷间有依赖图和多角色路线 |
 
@@ -1000,20 +1068,28 @@ flowchart TD
         FE["前端工程"]
         BE["后端工程"]
     end
+    subgraph INTELL [智能系统]
+        AI["人工智能系统"]
+    end
     GOV["可靠性 · 安全 · 平台治理"]
     BASE --> PLAT
     BASE --> DATA
     PLAT --> APP
     DATA --> APP
+    BASE --> INTELL
+    PLAT --> INTELL
+    DATA --> INTELL
+    INTELL --> APP
     GOV -.-> BASE
     GOV -.-> PLAT
     GOV -.-> DATA
+    GOV -.-> INTELL
     GOV -.-> APP
 ```
 
-十卷分四组：底层机制提供资源与语义，平台组把资源池化，数据组处理状态与集成，应用组面向交付；治理卷横切全部。每一章都配有主链路、状态、时序与权衡图，用来把「机制在哪一段」画出来。
+@BOOKS@ 卷分五组：底层机制提供资源与语义，平台组把资源池化，数据组处理状态与集成，智能组把数据、算力与反馈闭环组织成模型系统，应用组面向交付；治理卷横切全部。每一章都配有主链路、状态、时序与权衡图，用来把「机制在哪一段」画出来。
 
-## 十卷入口
+## @BOOKS@ 卷入口
 
 <div class="lz-grid">
 {book_cards}
@@ -1027,7 +1103,7 @@ flowchart TD
 - 想新增一章：[章节编写规范](guide/index.md)
 
 !!! tip "推荐起点"
-    如果没有明确目标，从 [第 I 卷 · 计算机系统基础](books/systems/index.md) 开始。它提供后面九卷反复使用的分层、状态、边界与故障域语言。
+    如果没有明确目标，从 [第 I 卷 · 计算机系统基础](books/systems/index.md) 开始。它提供后续各卷反复使用的分层、状态、边界与故障域语言；想直奔智能系统，也可以按 [智能应用轨](learning-path.md) 跳读。
 
 ## 全书统一章法
 
@@ -1047,7 +1123,7 @@ tags:
 
 ## 为什么要重做
 
-「全栈」通常指一个应用从前端到后端的一条纵向链路，但用户需要的是**全技术栈**：网络、存储、虚拟化、数据库、中间件、容器、前端开发、后端开发等各自成体系。它们不是一篇文章的几个小节，而是有各自第一性原理、历史约束、故障模型与工程实践的独立领域。
+「全栈」通常指一个应用从前端到后端的一条纵向链路，但用户需要的是**全技术栈**：网络、存储、虚拟化、数据库、中间件、容器、前端开发、后端开发、人工智能等各自成体系。它们不是一篇文章的几个小节，而是有各自第一性原理、历史约束、故障模型与工程实践的独立领域。第 XI 卷因此也不写成「调用模型 API 的教程」，而是把可微分计算、训练系统、推理服务与反馈闭环当作一条需要分层排障的工程链路。
 
 因此本站点改成「书系」：每一卷有扉页、目录、知识地图、实验环境和术语体系；每一章按统一教材结构展开。
 
@@ -1092,7 +1168,7 @@ tags:
 
 # 阅读路径
 
-十卷不是十本互不相干的手册。下面按角色给出路线，每条路线都标出「为什么下一卷接这一卷」。
+@BOOKS@ 卷不是互不相干的手册。下面按角色给出路线，每条路线都标出「为什么下一卷接这一卷」。
 
 ```mermaid
 flowchart LR
@@ -1101,14 +1177,16 @@ flowchart LR
     S --> T3["应用轨"]
     S --> T4["平台轨"]
     S --> T5["安全与治理轨"]
+    S --> T6["智能应用轨"]
     T1 --> G["共同终点 · 可靠性 安全 平台治理"]
     T2 --> G
     T3 --> G
     T4 --> G
     T5 --> G
+    T6 --> G
 ```
 
-五条路线起点相同、镜头不同，最终都会回到观测、变更与止损这一层。
+六条路线起点相同、镜头不同，最终都会回到观测、变更与止损这一层。
 
 ## 基础设施轨
 
@@ -1145,6 +1223,19 @@ flowchart LR
 
 从信任边界、身份、密钥和最小权限出发，再读供应链、运行时防护、多租户隔离、审计与数据恢复。安全不是最后一章，而是横切每卷的约束。
 
+## 智能应用轨
+
+**系统 → 存储 → 数据库 → 容器 → 人工智能 → 后端 → 可靠性**
+
+先理解数据如何落盘、被清洗与被查询，再看容器如何把 GPU、显存与算力变成可调度资源；随后进入表示学习、训练系统、检查点与推理服务，最后把模型接回后端服务，用评测、对齐与漂移监控形成闭环。这条路线刻意把模型放回工程系统里：效果问题往往出在数据管线、算力预算或反馈闭环，而不是单个超参数。
+
+1. [第 I 卷 计算机系统基础](books/systems/index.md)：补齐并行、内存层次与 I/O 语言。
+2. [第 III 卷 存储系统](books/storage/index.md) 与 [第 V 卷 数据库系统](books/database/index.md)：理解训练数据的存放、版本与读取路径。
+3. [第 VII 卷 容器与编排](books/containers/index.md)：看 GPU 资源如何被隔离、调度与计量。
+4. [第 XI 卷 人工智能系统](books/ai/index.md)：从张量、梯度一路走到训练集群、推理引擎与 RAG。
+5. [第 IX 卷 后端工程](books/backend/index.md)：把模型变成有超时、幂等与降级策略的服务。
+6. [第 X 卷 可靠性、安全与平台治理](books/reliability/index.md)：为模型服务建立 SLO、灰度、回滚与漂移告警。
+
 ## 如何跨卷查问题
 
 | 现象 | 先读 | 再读 |
@@ -1154,6 +1245,8 @@ flowchart LR
 | 写完读不到最新值 | 数据库隔离与复制 | 中间件缓存、会话亲和 |
 | 发布后错误率上升 | 可靠性灰度与回滚 | 前端/后端兼容、数据库迁移 |
 | 虚拟机性能抖动 | 虚拟化超卖、存储 I/O | 网络丢包、宿主机故障域 |
+| 模型上线后效果变差 | 人工智能卷 评测与漂移治理 | 数据管线版本、后端兼容、可靠性监控 |
+| 推理服务显存溢出 | 人工智能卷 KV 缓存与并发批 | 容器资源 limit、可靠性容量与限流 |
 
 回到 [书库总目](catalog.md) 可以按编直接跳转。
 """
@@ -1179,7 +1272,7 @@ tags:
             └── 节：定位、模型、机制、权衡、例子、故障、实验、练习、术语
 ```
 
-当前共 10 卷、每卷 4 编、每编 5 章，合计 200 章。卷与编的数量可以在生成脚本里调整，但所有章内链接、导航和目录必须由脚本同步重建。
+当前共 @BOOKS@ 卷、每卷 4 编、每编 5 章，合计 @CHAPTERS@ 章。卷与编的数量可以在生成脚本里调整，但所有章内链接、导航和目录必须由脚本同步重建；首页、总目、规范与 README 里的卷、编、章数量由脚本统计后自动填充，不会随新增卷漂移。
 
 ## 二、卷必须包含
 
@@ -1415,9 +1508,9 @@ sequenceDiagram
 
 README = """# 技术栈全书
 
-一套基于 MkDocs 与 Material for MkDocs 的分卷技术教材。覆盖计算机系统、网络、存储、虚拟化、数据库、分布式中间件、容器与编排、前端工程、后端工程、可靠性与安全治理。
+一套基于 MkDocs 与 Material for MkDocs 的分卷技术教材。覆盖计算机系统、网络、存储、虚拟化、数据库、分布式中间件、容器与编排、前端工程、后端工程、人工智能系统与可靠性治理。
 
-**当前规模**：10 卷、40 编、200 章；每卷独立成书，按「扉页—目录—知识地图—章」组织。每章配 4 张 Mermaid 图（主链路、状态机、时序图、权衡图），卷首页、总目、首页与阅读路径另有结构图。
+**当前规模**：@BOOKS@ 卷、@PARTS@ 编、@CHAPTERS@ 章；每卷独立成书，按「扉页—目录—知识地图—章」组织。每章配 4 张 Mermaid 图（主链路、状态机、时序图、权衡图），卷首页、总目、首页与阅读路径另有结构图。
 
 > 这不是「一个 Web 应用的全栈链路」。每类技术栈都有自己的第一性原理、机制拆解、工程权衡、故障边界、实验和术语体系。
 
@@ -1445,7 +1538,7 @@ fullstack-knowledge-blog/
 ├── mkdocs.yml
 ├── requirements.txt
 ├── scripts/
-│   └── generate_articles.py   # 生成 10 卷 / 200 章并重写 nav 与站点页面
+│   └── generate_articles.py   # 生成 @BOOKS@ 卷 / @CHAPTERS@ 章并重写 nav 与站点页面
 └── docs/
     ├── index.md               # 首页
     ├── catalog.md             # 书库总目
@@ -1465,7 +1558,8 @@ fullstack-knowledge-blog/
         ├── containers/        # 第 VII 卷 容器与编排
         ├── frontend/          # 第 VIII 卷 前端工程
         ├── backend/           # 第 IX 卷 后端工程
-        └── reliability/       # 第 X 卷 可靠性、安全与平台治理
+        ├── reliability/       # 第 X 卷 可靠性、安全与平台治理
+        └── ai/                # 第 XI 卷 人工智能系统
 ```
 
 每个卷目录包含：
@@ -1543,7 +1637,7 @@ mkdocs build --strict
 ## 构建检查清单
 
 - [ ] `mkdocs build --strict` 无警告
-- [ ] 10 卷、40 编、200 章均出现在导航
+- [ ] @BOOKS@ 卷、@PARTS@ 编、@CHAPTERS@ 章均出现在导航
 - [ ] 卷首页目录与章号一致
 - [ ] 每章上一章/下一章链接正确
 - [ ] 跨卷相对路径可解析
@@ -1819,7 +1913,7 @@ def diagram_parts(book):
 
 
 def diagram_catalog():
-    """书库总目：十卷依赖 + 治理横切。"""
+    """书库总目：全书卷间依赖 + 治理横切。"""
     return fence("""flowchart TD
     SYS["计算机系统基础"] --> NET["计算机网络"]
     SYS --> STO["存储系统"]
@@ -1829,6 +1923,12 @@ def diagram_catalog():
     STO --> DB["数据库系统"]
     DB --> MW["分布式中间件"]
     VIR --> CT["容器与编排"]
+    STO --> AI["人工智能系统"]
+    DB --> AI
+    CT --> AI
+    NET -.-> AI
+    AI --> BE
+    AI -.-> MW
     NET -.-> MW
     STO -.-> DB
     GOV["可靠性 · 安全 · 平台治理"]
@@ -1839,6 +1939,7 @@ def diagram_catalog():
     GOV -.-> DB
     GOV -.-> MW
     GOV -.-> CT
+    GOV -.-> AI
     GOV -.-> FE
     GOV -.-> BE""")
 
@@ -2079,29 +2180,31 @@ def append_css():
         CSS.write_text(css, encoding="utf-8")
 
 
+def write_md(path, text):
+    path.write_text(fill_marks(text), encoding="utf-8")
+
+
 def main():
     cleanup()
     for b_idx, book in enumerate(BOOKS):
         folder = BOOKS_ROOT / book["key"]
         folder.mkdir(parents=True, exist_ok=True)
         chapters = flat_chapters(book)
-        (folder / "index.md").write_text(render_book_index(book, b_idx), encoding="utf-8")
+        write_md(folder / "index.md", render_book_index(book, b_idx))
         for idx in range(len(chapters)):
             n = chapters[idx][2]
-            (folder / f"ch{n:02d}.md").write_text(
-                render_chapter(book, b_idx, chapters, idx), encoding="utf-8"
-            )
-    (DOCS / "index.md").write_text(render_home(), encoding="utf-8")
-    (DOCS / "catalog.md").write_text(render_catalog(), encoding="utf-8")
-    (DOCS / "about.md").write_text(ABOUT, encoding="utf-8")
-    (DOCS / "learning-path.md").write_text(LEARNING_PATH, encoding="utf-8")
-    (DOCS / "guide" / "index.md").write_text(GUIDE, encoding="utf-8")
-    (DOCS / "guide" / "chapter-template.md").write_text(CHAPTER_TEMPLATE, encoding="utf-8")
-    README_PATH.write_text(README, encoding="utf-8")
+            write_md(folder / f"ch{n:02d}.md", render_chapter(book, b_idx, chapters, idx))
+    write_md(DOCS / "index.md", render_home())
+    write_md(DOCS / "catalog.md", render_catalog())
+    write_md(DOCS / "about.md", ABOUT)
+    write_md(DOCS / "learning-path.md", LEARNING_PATH)
+    write_md(DOCS / "guide" / "index.md", GUIDE)
+    write_md(DOCS / "guide" / "chapter-template.md", CHAPTER_TEMPLATE)
+    write_md(README_PATH, README)
     append_css()
     rewrite_config()
-    total = sum(len(flat_chapters(b)) for b in BOOKS)
-    print(f"已生成 {len(BOOKS)} 卷、{sum(len(b['parts']) for b in BOOKS)} 编、{total} 章。")
+    s = site_stats()
+    print(f"已生成 {s['books']} 卷、{s['parts']} 编、{s['chapters']} 章。")
 
 
 if __name__ == "__main__":

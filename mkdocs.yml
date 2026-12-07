@@ -1,7 +1,7 @@
 # 技术栈全书 · 分卷系统教程
 
 site_name: 技术栈全书 | 分卷系统教程
-site_description: 覆盖计算机系统、网络、存储、虚拟化、数据库、中间件、容器、前后端工程与可靠性治理的分卷教材
+site_description: 覆盖计算机系统、网络、存储、虚拟化、数据库、中间件、容器、前后端工程、人工智能与可靠性治理的分卷教材
 site_author: 技术栈全书编委会
 site_url: ""
 copyright: "技术栈全书 · 示例用于建立系统理解，生产使用请以官方文档与实际环境为准"
@@ -350,3 +350,29 @@ nav:
           - "第 18 章 · 多可用区与容灾": books/reliability/ch18.md
           - "第 19 章 · 事故响应与沟通": books/reliability/ch19.md
           - "第 20 章 · 无责复盘与持续改进": books/reliability/ch20.md
+  - 第 XI 卷 · 人工智能系统:
+      - 本书首页: books/ai/index.md
+      - 第一编 · 表示与学习基础:
+          - "第 01 章 · 向量、张量与嵌入空间": books/ai/ch01.md
+          - "第 02 章 · 损失函数与目标建模": books/ai/ch02.md
+          - "第 03 章 · 梯度下降与优化器": books/ai/ch03.md
+          - "第 04 章 · 反向传播与计算图": books/ai/ch04.md
+          - "第 05 章 · 泛化、正则与过拟合": books/ai/ch05.md
+      - 第二编 · 模型结构与训练:
+          - "第 06 章 · 全连接、卷积与序列建模": books/ai/ch06.md
+          - "第 07 章 · 注意力机制与 Transformer": books/ai/ch07.md
+          - "第 08 章 · 预训练目标与微调": books/ai/ch08.md
+          - "第 09 章 · 参数高效微调与适配器": books/ai/ch09.md
+          - "第 10 章 · 扩散模型与生成式结构": books/ai/ch10.md
+      - 第三编 · 训练系统与数据:
+          - "第 11 章 · 数据管线、清洗与标注": books/ai/ch11.md
+          - "第 12 章 · GPU、算子与显存层次": books/ai/ch12.md
+          - "第 13 章 · 数据并行、张量并行与流水并行": books/ai/ch13.md
+          - "第 14 章 · 混合精度、优化器状态与显存预算": books/ai/ch14.md
+          - "第 15 章 · 检查点、容错训练与续跑": books/ai/ch15.md
+      - 第四编 · 推理、评测与治理:
+          - "第 16 章 · 推理引擎与 KV 缓存": books/ai/ch16.md
+          - "第 17 章 · 量化、蒸馏与服务化": books/ai/ch17.md
+          - "第 18 章 · 连续批处理、调度与容量": books/ai/ch18.md
+          - "第 19 章 · RAG、工具调用与 Agent 编排": books/ai/ch19.md
+          - "第 20 章 · 评测、对齐、安全与漂移治理": books/ai/ch20.md
