@@ -1,0 +1,349 @@
+# 技术栈全书 · 分卷系统教程
+
+site_name: 技术栈全书 | 分卷系统教程
+site_description: 覆盖计算机系统、网络、存储、虚拟化、数据库、中间件、容器、前后端工程与可靠性治理的分卷教材
+site_author: 技术栈全书编委会
+site_url: ""
+copyright: "技术栈全书 · 示例用于建立系统理解，生产使用请以官方文档与实际环境为准"
+
+theme:
+  name: material
+  language: zh
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: deep purple
+      toggle:
+        icon: material/weather-sunny
+        name: 切换到深色外观
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: deep purple
+      toggle:
+        icon: material/weather-night
+        name: 切换到浅色外观
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.tabs.link
+    - content.code.copy
+  icon:
+    admonition:
+      note: octicons/tag-16
+      abstract: octicons/checklist-16
+      info: octicons/info-16
+      question: octicons/question-16
+
+plugins:
+  - search
+  - tags
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.tabbed:
+      alternate_style: true
+
+extra_javascript:
+  - assets/javascripts/mermaid.min.js
+
+extra_css:
+  - assets/css/extra.css
+
+extra:
+  generator: false
+  status:
+    new: 最近补充
+    empty: 暂无结论
+nav:
+  - 首页: index.md
+  - 书库总目: catalog.md
+  - 阅读路径: learning-path.md
+  - 关于本书系: about.md
+  - 编写规范:
+      - guide/index.md
+      - 章节模板: guide/chapter-template.md
+  - 第 I 卷 · 计算机系统基础:
+      - 本书首页: books/systems/index.md
+      - 第一编 · 程序如何变成机器动作:
+          - "第 01 章 · 冯诺依曼结构与指令周期": books/systems/ch01.md
+          - "第 02 章 · 从源码到可执行文件": books/systems/ch02.md
+          - "第 03 章 · 进程、线程与调度": books/systems/ch03.md
+          - "第 04 章 · 虚拟内存与地址翻译": books/systems/ch04.md
+          - "第 05 章 · 系统调用与用户态/内核态": books/systems/ch05.md
+      - 第二编 · 资源、并发与 I/O:
+          - "第 06 章 · CPU 缓存与存储器层级": books/systems/ch06.md
+          - "第 07 章 · 中断、异常与陷入": books/systems/ch07.md
+          - "第 08 章 · 锁、原子操作与内存屏障": books/systems/ch08.md
+          - "第 09 章 · 文件系统与虚拟文件系统": books/systems/ch09.md
+          - "第 10 章 · 块设备、调度器与 I/O 栈": books/systems/ch10.md
+      - 第三编 · 性能与可观测性:
+          - "第 11 章 · 编译优化与运行时": books/systems/ch11.md
+          - "第 12 章 · 性能指标与排队模型": books/systems/ch12.md
+          - "第 13 章 · perf、strace 与观测方法": books/systems/ch13.md
+          - "第 14 章 · 系统调用成本与零拷贝": books/systems/ch14.md
+          - "第 15 章 · 从裸机指标到容器指标": books/systems/ch15.md
+      - 第四编 · 体系结构进阶:
+          - "第 16 章 · 多核、缓存一致性与 NUMA": books/systems/ch16.md
+          - "第 17 章 · DMA 与异构计算": books/systems/ch17.md
+          - "第 18 章 · 时钟、单调时间与计时误差": books/systems/ch18.md
+          - "第 19 章 · 崩溃、core dump 与恢复": books/systems/ch19.md
+          - "第 20 章 · 从裸机到云主机的抽象链": books/systems/ch20.md
+  - 第 II 卷 · 计算机网络:
+      - 本书首页: books/network/index.md
+      - 第一编 · 分层、寻址与链路:
+          - "第 01 章 · OSI 与 TCP/IP 模型的真实边界": books/network/ch01.md
+          - "第 02 章 · 以太网、MAC 与交换": books/network/ch02.md
+          - "第 03 章 · IP 地址、子网与 CIDR": books/network/ch03.md
+          - "第 04 章 · ARP、邻居发现与地址解析": books/network/ch04.md
+          - "第 05 章 · ICMP、MTU 与路径诊断": books/network/ch05.md
+      - 第二编 · 传输与可靠性:
+          - "第 06 章 · UDP：最小传输语义": books/network/ch06.md
+          - "第 07 章 · TCP 连接状态机": books/network/ch07.md
+          - "第 08 章 · 滑动窗口、重传与拥塞控制": books/network/ch08.md
+          - "第 09 章 · TLS 握手、证书与密钥协商": books/network/ch09.md
+          - "第 10 章 · QUIC 与 HTTP/3 的结构变化": books/network/ch10.md
+      - 第三编 · 应用协议与路由:
+          - "第 11 章 · DNS：命名、缓存与权威": books/network/ch11.md
+          - "第 12 章 · HTTP 语义、缓存与连接复用": books/network/ch12.md
+          - "第 13 章 · 负载均衡与代理": books/network/ch13.md
+          - "第 14 章 · BGP、自治系统与路由策略": books/network/ch14.md
+          - "第 15 章 · CDN 与边缘计算": books/network/ch15.md
+      - 第四编 · 工程、安全与排障:
+          - "第 16 章 · 抓包、流量镜像与采样": books/network/ch16.md
+          - "第 17 章 · 防火墙、NAT 与安全组": books/network/ch17.md
+          - "第 18 章 · VPN、隧道与 overlay 网络": books/network/ch18.md
+          - "第 19 章 · 丢包、抖动与网络性能评测": books/network/ch19.md
+          - "第 20 章 · 零信任网络的基本假设": books/network/ch20.md
+  - 第 III 卷 · 存储系统:
+      - 本书首页: books/storage/index.md
+      - 第一编 · 介质、接口与寻址:
+          - "第 01 章 · 磁盘、SSD 与持久化介质": books/storage/ch01.md
+          - "第 02 章 · SATA、NVMe 与队列模型": books/storage/ch02.md
+          - "第 03 章 · 扇区、块、页与地址映射": books/storage/ch03.md
+          - "第 04 章 · FTL、磨损均衡与写放大": books/storage/ch04.md
+          - "第 05 章 · 持久内存与新型介质": books/storage/ch05.md
+      - 第二编 · 本地文件系统:
+          - "第 06 章 · inode、目录项与超级块": books/storage/ch06.md
+          - "第 07 章 · 日志与崩溃一致性": books/storage/ch07.md
+          - "第 08 章 · 写时复制文件系统": books/storage/ch08.md
+          - "第 09 章 · 页缓存、回写与刷盘": books/storage/ch09.md
+          - "第 10 章 · 配额、快照与克隆": books/storage/ch10.md
+      - 第三编 · 阵列与分布式存储:
+          - "第 11 章 · RAID 级别与故障域": books/storage/ch11.md
+          - "第 12 章 · 纠删码与修复带宽": books/storage/ch12.md
+          - "第 13 章 · 对象存储与元数据": books/storage/ch13.md
+          - "第 14 章 · 分布式块存储": books/storage/ch14.md
+          - "第 15 章 · 分布式文件系统的元数据路径": books/storage/ch15.md
+      - 第四编 · 数据保护与评测:
+          - "第 16 章 · 备份、恢复与备份验证": books/storage/ch16.md
+          - "第 17 章 · 快照、克隆与一致性组": books/storage/ch17.md
+          - "第 18 章 · 校验和、静默错误与巡检": books/storage/ch18.md
+          - "第 19 章 · 同步/异步复制与一致性": books/storage/ch19.md
+          - "第 20 章 · 存储性能基准与陷阱": books/storage/ch20.md
+  - 第 IV 卷 · 虚拟化与云基础设施:
+      - 本书首页: books/virtualization/index.md
+      - 第一编 · 虚拟化的基本原理:
+          - "第 01 章 · 敏感指令与陷入模拟": books/virtualization/ch01.md
+          - "第 02 章 · CPU 虚拟化与特权级": books/virtualization/ch02.md
+          - "第 03 章 · 内存虚拟化与 EPT/NPT": books/virtualization/ch03.md
+          - "第 04 章 · I/O 虚拟化与设备模型": books/virtualization/ch04.md
+          - "第 05 章 · 全虚拟化、半虚拟化与混合方案": books/virtualization/ch05.md
+      - 第二编 · Hypervisor 与虚拟机:
+          - "第 06 章 · Type-1 与 Type-2 架构": books/virtualization/ch06.md
+          - "第 07 章 · KVM 与 QEMU 的分工": books/virtualization/ch07.md
+          - "第 08 章 · Xen 与裸金属架构": books/virtualization/ch08.md
+          - "第 09 章 · 虚拟机生命周期与状态": books/virtualization/ch09.md
+          - "第 10 章 · 设备直通、SR-IOV 与迁移代价": books/virtualization/ch10.md
+      - 第三编 · 云基础设施:
+          - "第 11 章 · 计算、网络、存储池化": books/virtualization/ch11.md
+          - "第 12 章 · 镜像、快照与实例模板": books/virtualization/ch12.md
+          - "第 13 章 · 热迁移与脏页收敛": books/virtualization/ch13.md
+          - "第 14 章 · 资源超卖与噪声邻居": books/virtualization/ch14.md
+          - "第 15 章 · 多租户隔离与配额": books/virtualization/ch15.md
+      - 第四编 · 运行与治理:
+          - "第 16 章 · 虚拟机性能剖析": books/virtualization/ch16.md
+          - "第 17 章 · 宿主机故障域设计": books/virtualization/ch17.md
+          - "第 18 章 · 容量规划与碎片": books/virtualization/ch18.md
+          - "第 19 章 · 计量、账单与标签": books/virtualization/ch19.md
+          - "第 20 章 · 从虚拟机到容器的边界": books/virtualization/ch20.md
+  - 第 V 卷 · 数据库系统:
+      - 本书首页: books/database/index.md
+      - 第一编 · 数据模型与布局:
+          - "第 01 章 · 关系模型与关系代数": books/database/ch01.md
+          - "第 02 章 · 页、堆文件与记录编码": books/database/ch02.md
+          - "第 03 章 · 行存、列存与混合布局": books/database/ch03.md
+          - "第 04 章 · 数据类型、排序规则与编码": books/database/ch04.md
+          - "第 05 章 · 约束、空值与模式演化": books/database/ch05.md
+      - 第二编 · 查询引擎:
+          - "第 06 章 · SQL 解析、绑定与重写": books/database/ch06.md
+          - "第 07 章 · 逻辑计划与物理计划": books/database/ch07.md
+          - "第 08 章 · 代价模型与统计信息": books/database/ch08.md
+          - "第 09 章 · 嵌套循环、哈希与排序合并连接": books/database/ch09.md
+          - "第 10 章 · 向量化执行与算子流水线": books/database/ch10.md
+      - 第三编 · 存储引擎:
+          - "第 11 章 · B+树与页分裂": books/database/ch11.md
+          - "第 12 章 · LSM 树、合并与写放大": books/database/ch12.md
+          - "第 13 章 · WAL、检查点与崩溃恢复": books/database/ch13.md
+          - "第 14 章 · MVCC 与版本可见性": books/database/ch14.md
+          - "第 15 章 · 缓冲池、预读与淘汰": books/database/ch15.md
+      - 第四编 · 事务与分布式:
+          - "第 16 章 · ACID 与隔离级别": books/database/ch16.md
+          - "第 17 章 · 锁、死锁检测与等待图": books/database/ch17.md
+          - "第 18 章 · 两阶段提交与分布式事务": books/database/ch18.md
+          - "第 19 章 · 复制、共识与故障切换": books/database/ch19.md
+          - "第 20 章 · 分区、再平衡与分布式查询": books/database/ch20.md
+  - 第 VI 卷 · 分布式中间件:
+      - 本书首页: books/middleware/index.md
+      - 第一编 · 服务通信:
+          - "第 01 章 · RPC、序列化与接口契约": books/middleware/ch01.md
+          - "第 02 章 · 服务注册与发现": books/middleware/ch02.md
+          - "第 03 章 · API 网关与边界路由": books/middleware/ch03.md
+          - "第 04 章 · 长连接、连接池与协议演进": books/middleware/ch04.md
+          - "第 05 章 · 同步调用与异步通知的取舍": books/middleware/ch05.md
+      - 第二编 · 消息与事件:
+          - "第 06 章 · 队列、主题与消费组": books/middleware/ch06.md
+          - "第 07 章 · 投递语义与幂等消费": books/middleware/ch07.md
+          - "第 08 章 · 分区、顺序与回放": books/middleware/ch08.md
+          - "第 09 章 · 重试、死信与补偿": books/middleware/ch09.md
+          - "第 10 章 · 事件溯源与 CQRS": books/middleware/ch10.md
+      - 第三编 · 协调与治理:
+          - "第 11 章 · 分布式锁与租约": books/middleware/ch11.md
+          - "第 12 章 · 选主、租约与 fencing token": books/middleware/ch12.md
+          - "第 13 章 · 配置中心与动态生效": books/middleware/ch13.md
+          - "第 14 章 · 限流、熔断与降级": books/middleware/ch14.md
+          - "第 15 章 · Saga、TCC 与分布式事务": books/middleware/ch15.md
+      - 第四编 · 数据与网格:
+          - "第 16 章 · 缓存拓扑与失效策略": books/middleware/ch16.md
+          - "第 17 章 · 搜索索引与倒排结构": books/middleware/ch17.md
+          - "第 18 章 · 流处理与窗口语义": books/middleware/ch18.md
+          - "第 19 章 · Service Mesh 数据面与控制面": books/middleware/ch19.md
+          - "第 20 章 · 多集群流量与故障切换": books/middleware/ch20.md
+  - 第 VII 卷 · 容器与编排:
+      - 本书首页: books/containers/index.md
+      - 第一编 · 隔离机制:
+          - "第 01 章 · namespace 与资源视图": books/containers/ch01.md
+          - "第 02 章 · cgroup v1/v2 与资源账本": books/containers/ch02.md
+          - "第 03 章 · rootfs 与联合文件系统": books/containers/ch03.md
+          - "第 04 章 · capabilities、seccomp 与 rootless": books/containers/ch04.md
+          - "第 05 章 · 容器运行时与 shim 模型": books/containers/ch05.md
+      - 第二编 · 镜像与构建:
+          - "第 06 章 · OCI 镜像规范与清单": books/containers/ch06.md
+          - "第 07 章 · Dockerfile 分层与缓存": books/containers/ch07.md
+          - "第 08 章 · 多阶段构建与瘦身": books/containers/ch08.md
+          - "第 09 章 · 镜像仓库、标签与内容寻址": books/containers/ch09.md
+          - "第 10 章 · 签名、SBOM 与供应链": books/containers/ch10.md
+      - 第三编 · Kubernetes 核心:
+          - "第 11 章 · Pod、控制器与期望状态": books/containers/ch11.md
+          - "第 12 章 · 调度器、亲和与污点": books/containers/ch12.md
+          - "第 13 章 · Service、Ingress 与网络模型": books/containers/ch13.md
+          - "第 14 章 · Volume、PVC 与 StorageClass": books/containers/ch14.md
+          - "第 15 章 · ConfigMap、Secret 与注入": books/containers/ch15.md
+      - 第四编 · 平台工程:
+          - "第 16 章 · Helm 与 Kustomize": books/containers/ch16.md
+          - "第 17 章 · HPA、VPA 与集群自动伸缩": books/containers/ch17.md
+          - "第 18 章 · 升级、探针与回滚": books/containers/ch18.md
+          - "第 19 章 · 多租户、 quota 与策略": books/containers/ch19.md
+          - "第 20 章 · GitOps 与持续交付闭环": books/containers/ch20.md
+  - 第 VIII 卷 · 前端工程:
+      - 本书首页: books/frontend/index.md
+      - 第一编 · 浏览器平台基础:
+          - "第 01 章 · 浏览器多进程架构": books/frontend/ch01.md
+          - "第 02 章 · URL、资源加载与缓存": books/frontend/ch02.md
+          - "第 03 章 · HTML 解析与 DOM 树": books/frontend/ch03.md
+          - "第 04 章 · CSSOM、渲染树与层叠": books/frontend/ch04.md
+          - "第 05 章 · 事件循环、任务与渲染帧": books/frontend/ch05.md
+      - 第二编 · 语言与运行时:
+          - "第 06 章 · 类型、执行上下文与作用域": books/frontend/ch06.md
+          - "第 07 章 · 原型、模块与闭包": books/frontend/ch07.md
+          - "第 08 章 · Promise、微任务与调度": books/frontend/ch08.md
+          - "第 09 章 · 内存、引用与垃圾回收": books/frontend/ch09.md
+          - "第 10 章 · 静态类型与运行时校验": books/frontend/ch10.md
+      - 第三编 · 应用架构:
+          - "第 11 章 · 组件模型与所有权": books/frontend/ch11.md
+          - "第 12 章 · 状态管理与数据流": books/frontend/ch12.md
+          - "第 13 章 · 路由、导航与历史": books/frontend/ch13.md
+          - "第 14 章 · 构建、分包与模块联邦": books/frontend/ch14.md
+          - "第 15 章 · SSR、CSR 与水合策略": books/frontend/ch15.md
+      - 第四编 · 质量与体验:
+          - "第 16 章 · 性能预算与核心指标": books/frontend/ch16.md
+          - "第 17 章 · 可访问性与语义化": books/frontend/ch17.md
+          - "第 18 章 · 跨端渲染与适配": books/frontend/ch18.md
+          - "第 19 章 · XSS、CSP 与前端安全": books/frontend/ch19.md
+          - "第 20 章 · 前端可观测性与灰度": books/frontend/ch20.md
+  - 第 IX 卷 · 后端工程:
+      - 本书首页: books/backend/index.md
+      - 第一编 · 服务运行时基础:
+          - "第 01 章 · 进程、线程与事件循环": books/backend/ch01.md
+          - "第 02 章 · 网络 I/O 与连接模型": books/backend/ch02.md
+          - "第 03 章 · HTTP 服务与请求生命周期": books/backend/ch03.md
+          - "第 04 章 · 路由、中间件与依赖注入": books/backend/ch04.md
+          - "第 05 章 · 配置、启动与优雅关闭": books/backend/ch05.md
+      - 第二编 · 数据与集成:
+          - "第 06 章 · ORM、连接池与 N+1": books/backend/ch06.md
+          - "第 07 章 · 事务边界与并发控制": books/backend/ch07.md
+          - "第 08 章 · 缓存与回源策略": books/backend/ch08.md
+          - "第 09 章 · 文件、对象存储与上传": books/backend/ch09.md
+          - "第 10 章 · 外部 API、超时与熔断": books/backend/ch10.md
+      - 第三编 · 领域与架构:
+          - "第 11 章 · 分层架构与依赖方向": books/backend/ch11.md
+          - "第 12 章 · 领域建模与不变量": books/backend/ch12.md
+          - "第 13 章 · CQRS 与读写分离": books/backend/ch13.md
+          - "第 14 章 · 幂等、去重与补偿": books/backend/ch14.md
+          - "第 15 章 · 批处理、定时任务与调度": books/backend/ch15.md
+      - 第四编 · 质量与演化:
+          - "第 16 章 · 测试金字塔与契约测试": books/backend/ch16.md
+          - "第 17 章 · 错误模型与可观测性": books/backend/ch17.md
+          - "第 18 章 · API 版本与兼容": books/backend/ch18.md
+          - "第 19 章 · 性能剖析与容量评估": books/backend/ch19.md
+          - "第 20 章 · 从单体到服务拆分的判据": books/backend/ch20.md
+  - 第 X 卷 · 可靠性、安全与平台治理:
+      - 本书首页: books/reliability/index.md
+      - 第一编 · 可观测性:
+          - "第 01 章 · 指标、标签与聚合": books/reliability/ch01.md
+          - "第 02 章 · 结构化日志与采样": books/reliability/ch02.md
+          - "第 03 章 · 分布式追踪与上下文传播": books/reliability/ch03.md
+          - "第 04 章 · 告警设计与值班": books/reliability/ch04.md
+          - "第 05 章 · SLO、错误预算与报表": books/reliability/ch05.md
+      - 第二编 · 安全工程:
+          - "第 06 章 · 威胁建模与信任边界": books/reliability/ch06.md
+          - "第 07 章 · 身份、密钥与最小权限": books/reliability/ch07.md
+          - "第 08 章 · 注入、XSS 与常见漏洞": books/reliability/ch08.md
+          - "第 09 章 · 依赖、镜像与供应链安全": books/reliability/ch09.md
+          - "第 10 章 · 零信任与运行时防护": books/reliability/ch10.md
+      - 第三编 · 交付与变更:
+          - "第 11 章 · CI/CD 流水线与门禁": books/reliability/ch11.md
+          - "第 12 章 · 不可变基础设施": books/reliability/ch12.md
+          - "第 13 章 · 蓝绿、滚动与灰度": books/reliability/ch13.md
+          - "第 14 章 · 回滚、数据库迁移与兼容": books/reliability/ch14.md
+          - "第 15 章 · 变更评审与发布说明": books/reliability/ch15.md
+      - 第四编 · 韧性与治理:
+          - "第 16 章 · 容量、限流与排队": books/reliability/ch16.md
+          - "第 17 章 · 故障注入与演练": books/reliability/ch17.md
+          - "第 18 章 · 多可用区与容灾": books/reliability/ch18.md
+          - "第 19 章 · 事故响应与沟通": books/reliability/ch19.md
+          - "第 20 章 · 无责复盘与持续改进": books/reliability/ch20.md

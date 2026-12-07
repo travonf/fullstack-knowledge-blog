@@ -1,0 +1,5 @@
+# 层叠笔记 · 依赖声明
+# 版本下限保证 tags 插件、navigation.indexes 与中文导航可用
+mkdocs>=1.6,<2
+mkdocs-material>=9.5,<10
+pymdown-extensions>=10.8,<11

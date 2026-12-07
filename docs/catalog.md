@@ -1,0 +1,140 @@
+---
+title: 书库总目
+description: 技术栈全书十卷、四十编、二百章的完整目录与依赖关系
+date: 2026-12-07
+tags:
+  - 站内
+  - 总目
+---
+
+# 书库总目
+
+这里不是「一个 Web 应用的全栈链路」，而是把现代计算系统拆成十条互相支撑的技术栈。每卷独立成书，按「编—章—节」组织；卷与卷之间通过依赖图连接。
+
+## 十卷总览
+
+| 卷 | 技术栈 | 回答的核心问题 | 入口 |
+| --- | --- | --- | --- |
+| 第 I 卷 | 计算机系统基础 | 从晶体管抽象到进程与内核 | [进入](books/systems/index.md) |
+| 第 II 卷 | 计算机网络 | 从比特流到全球路由 | [进入](books/network/index.md) |
+| 第 III 卷 | 存储系统 | 从介质到持久数据 | [进入](books/storage/index.md) |
+| 第 IV 卷 | 虚拟化与云基础设施 | 从一台物理机到资源池 | [进入](books/virtualization/index.md) |
+| 第 V 卷 | 数据库系统 | 从关系模型到分布式事务 | [进入](books/database/index.md) |
+| 第 VI 卷 | 分布式中间件 | 从一次调用到全局协调 | [进入](books/middleware/index.md) |
+| 第 VII 卷 | 容器与编排 | 从进程隔离到声明式平台 | [进入](books/containers/index.md) |
+| 第 VIII 卷 | 前端工程 | 从文档模型到应用平台 | [进入](books/frontend/index.md) |
+| 第 IX 卷 | 后端工程 | 从网络字节到领域不变量 | [进入](books/backend/index.md) |
+| 第 X 卷 | 可靠性、安全与平台治理 | 从能运行到敢交付 | [进入](books/reliability/index.md) |
+
+## 技术栈依赖图
+
+```mermaid
+flowchart TD
+    SYS["计算机系统基础"] --> NET["计算机网络"]
+    SYS --> STO["存储系统"]
+    SYS --> VIR["虚拟化与云基础设施"]
+    NET --> FE["前端工程"]
+    FE --> BE["后端工程"]
+    STO --> DB["数据库系统"]
+    DB --> MW["分布式中间件"]
+    VIR --> CT["容器与编排"]
+    NET -.-> MW
+    STO -.-> DB
+    GOV["可靠性 · 安全 · 平台治理"]
+    GOV -.-> SYS
+    GOV -.-> NET
+    GOV -.-> STO
+    GOV -.-> VIR
+    GOV -.-> DB
+    GOV -.-> MW
+    GOV -.-> CT
+    GOV -.-> FE
+    GOV -.-> BE
+```
+
+这张图表示的不是学习先后顺序，而是「上层机制依赖下层提供什么保证」；虚线表示横切所有卷的治理约束。例如数据库依赖存储系统的持久性，中间件依赖网络的超时与部分失败语义，容器依赖操作系统与虚拟化的资源边界，可靠性治理则横切所有卷。
+
+## 按编查阅
+
+### 第 I 卷 · 计算机系统基础
+- 第一编 · 程序如何变成机器动作：第 01–05 章 → [卷首页](books/systems/index.md)
+- 第二编 · 资源、并发与 I/O：第 06–10 章 → [卷首页](books/systems/index.md)
+- 第三编 · 性能与可观测性：第 11–15 章 → [卷首页](books/systems/index.md)
+- 第四编 · 体系结构进阶：第 16–20 章 → [卷首页](books/systems/index.md)
+
+### 第 II 卷 · 计算机网络
+- 第一编 · 分层、寻址与链路：第 01–05 章 → [卷首页](books/network/index.md)
+- 第二编 · 传输与可靠性：第 06–10 章 → [卷首页](books/network/index.md)
+- 第三编 · 应用协议与路由：第 11–15 章 → [卷首页](books/network/index.md)
+- 第四编 · 工程、安全与排障：第 16–20 章 → [卷首页](books/network/index.md)
+
+### 第 III 卷 · 存储系统
+- 第一编 · 介质、接口与寻址：第 01–05 章 → [卷首页](books/storage/index.md)
+- 第二编 · 本地文件系统：第 06–10 章 → [卷首页](books/storage/index.md)
+- 第三编 · 阵列与分布式存储：第 11–15 章 → [卷首页](books/storage/index.md)
+- 第四编 · 数据保护与评测：第 16–20 章 → [卷首页](books/storage/index.md)
+
+### 第 IV 卷 · 虚拟化与云基础设施
+- 第一编 · 虚拟化的基本原理：第 01–05 章 → [卷首页](books/virtualization/index.md)
+- 第二编 · Hypervisor 与虚拟机：第 06–10 章 → [卷首页](books/virtualization/index.md)
+- 第三编 · 云基础设施：第 11–15 章 → [卷首页](books/virtualization/index.md)
+- 第四编 · 运行与治理：第 16–20 章 → [卷首页](books/virtualization/index.md)
+
+### 第 V 卷 · 数据库系统
+- 第一编 · 数据模型与布局：第 01–05 章 → [卷首页](books/database/index.md)
+- 第二编 · 查询引擎：第 06–10 章 → [卷首页](books/database/index.md)
+- 第三编 · 存储引擎：第 11–15 章 → [卷首页](books/database/index.md)
+- 第四编 · 事务与分布式：第 16–20 章 → [卷首页](books/database/index.md)
+
+### 第 VI 卷 · 分布式中间件
+- 第一编 · 服务通信：第 01–05 章 → [卷首页](books/middleware/index.md)
+- 第二编 · 消息与事件：第 06–10 章 → [卷首页](books/middleware/index.md)
+- 第三编 · 协调与治理：第 11–15 章 → [卷首页](books/middleware/index.md)
+- 第四编 · 数据与网格：第 16–20 章 → [卷首页](books/middleware/index.md)
+
+### 第 VII 卷 · 容器与编排
+- 第一编 · 隔离机制：第 01–05 章 → [卷首页](books/containers/index.md)
+- 第二编 · 镜像与构建：第 06–10 章 → [卷首页](books/containers/index.md)
+- 第三编 · Kubernetes 核心：第 11–15 章 → [卷首页](books/containers/index.md)
+- 第四编 · 平台工程：第 16–20 章 → [卷首页](books/containers/index.md)
+
+### 第 VIII 卷 · 前端工程
+- 第一编 · 浏览器平台基础：第 01–05 章 → [卷首页](books/frontend/index.md)
+- 第二编 · 语言与运行时：第 06–10 章 → [卷首页](books/frontend/index.md)
+- 第三编 · 应用架构：第 11–15 章 → [卷首页](books/frontend/index.md)
+- 第四编 · 质量与体验：第 16–20 章 → [卷首页](books/frontend/index.md)
+
+### 第 IX 卷 · 后端工程
+- 第一编 · 服务运行时基础：第 01–05 章 → [卷首页](books/backend/index.md)
+- 第二编 · 数据与集成：第 06–10 章 → [卷首页](books/backend/index.md)
+- 第三编 · 领域与架构：第 11–15 章 → [卷首页](books/backend/index.md)
+- 第四编 · 质量与演化：第 16–20 章 → [卷首页](books/backend/index.md)
+
+### 第 X 卷 · 可靠性、安全与平台治理
+- 第一编 · 可观测性：第 01–05 章 → [卷首页](books/reliability/index.md)
+- 第二编 · 安全工程：第 06–10 章 → [卷首页](books/reliability/index.md)
+- 第三编 · 交付与变更：第 11–15 章 → [卷首页](books/reliability/index.md)
+- 第四编 · 韧性与治理：第 16–20 章 → [卷首页](books/reliability/index.md)
+
+## 按读者角色选择路线
+
+| 角色 | 建议顺序 | 重点 |
+| --- | --- | --- |
+| 运维 / SRE | 系统 → 网络 → 存储 → 虚拟化 → 容器 → 可靠性 | 资源边界、故障域、观测与恢复 |
+| 平台工程师 | 系统 → 网络 → 虚拟化 → 容器 → 中间件 → 可靠性 | 控制面、声明式状态、多租户与发布 |
+| 后端工程师 | 系统 → 网络 → 后端 → 数据库 → 中间件 → 可靠性 | 不变量、事务、集成失败与服务演化 |
+| 前端工程师 | 网络 → 前端 → 后端 → 容器 → 可靠性 | 渲染管线、产物交付、水合与体验指标 |
+| 数据工程师 | 存储 → 系统 → 数据库 → 中间件 → 容器 | 数据布局、日志、复制、回放与一致性 |
+| 安全工程师 | 系统 → 网络 → 可靠性 → 容器 → 中间件 | 信任边界、身份、供应链与最小权限 |
+
+更细的卷间跳转见 [阅读路径](learning-path.md)。
+
+## 阅读约定
+
+- 每卷的 `本书首页` 是扉页、目录和知识地图。
+- 每章页首标出卷、编、章号以及上一章/下一章。
+- 章节标题中的「机制」不等于操作手册；示例只用于建立可推理的因果链。
+- 所有章节由同一生成脚本维护，编号和链接不会随手写页面漂移。
+
+- [关于本书系](about.md)
+- [章节编写规范](guide/index.md)

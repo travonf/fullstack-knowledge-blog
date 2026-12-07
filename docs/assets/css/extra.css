@@ -1,0 +1,218 @@
+/* 层叠笔记 · 博客风格补充样式
+   仅依赖 Material 暴露的 CSS 变量，自动适配浅色 / 深色外观 */
+
+:root {
+  --lz-radius: 10px;
+  --lz-border: var(--md-default-fg-color--lightest);
+  --lz-muted: var(--md-default-fg-color--light);
+  --lz-surface: var(--md-default-bg-color--lightest, rgba(127, 127, 127, .06));
+  --lz-accent: var(--md-primary-fg-color);
+}
+
+/* ---------- 中文阅读排版 ---------- */
+.md-typeset {
+  line-height: 1.85;
+  letter-spacing: .01em;
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  letter-spacing: .02em;
+  font-weight: 600;
+}
+
+.md-typeset h2 {
+  margin-top: 2.2em;
+  padding-bottom: .35em;
+  border-bottom: 1px solid var(--lz-border);
+}
+
+.md-typeset p,
+.md-typeset li {
+  color: var(--md-default-fg-color);
+}
+
+/* ---------- 首页 Hero ---------- */
+.lz-hero {
+  padding: 2.2rem 2rem;
+  margin-bottom: 1.8rem;
+  border: 1px solid var(--lz-border);
+  border-left: 4px solid var(--lz-accent);
+  border-radius: var(--lz-radius);
+  background: var(--lz-surface);
+}
+
+.lz-hero h1 {
+  margin: 0 0 .5rem;
+  border: 0;
+  font-size: 2rem;
+}
+
+.lz-hero .lz-sub {
+  margin: 0;
+  color: var(--lz-muted);
+  font-size: 1rem;
+}
+
+.lz-hero .lz-meta {
+  margin-top: 1.2rem;
+  font-size: .82rem;
+  color: var(--lz-muted);
+}
+
+/* ---------- 栏目卡片网格 ---------- */
+.lz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: .9rem;
+  margin: 1.4rem 0 2rem;
+}
+
+.lz-card {
+  display: block;
+  padding: 1.1rem 1.15rem;
+  border: 1px solid var(--lz-border);
+  border-radius: var(--lz-radius);
+  background: var(--md-default-bg-color);
+  transition: border-color .18s ease, transform .18s ease;
+}
+
+.lz-card:hover {
+  border-color: var(--lz-accent);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.lz-card h3 {
+  margin: 0 0 .4rem;
+  font-size: 1.02rem;
+}
+
+.lz-card p {
+  margin: 0;
+  font-size: .85rem;
+  color: var(--lz-muted);
+  line-height: 1.7;
+}
+
+.lz-card .lz-count {
+  display: inline-block;
+  margin-top: .7rem;
+  font-size: .75rem;
+  color: var(--lz-accent);
+}
+
+/* ---------- 表格 ---------- */
+.md-typeset table:not([class]) {
+  display: table;
+  width: 100%;
+  font-size: .88rem;
+  border-radius: var(--lz-radius);
+  overflow: hidden;
+}
+
+.md-typeset table:not([class]) th {
+  background: var(--lz-surface);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.md-typeset table:not([class]) td {
+  vertical-align: top;
+  line-height: 1.7;
+}
+
+/* ---------- 引文 / 术语块 ---------- */
+.md-typeset blockquote {
+  border-left: 3px solid var(--lz-accent);
+  color: var(--lz-muted);
+  font-size: .92rem;
+}
+
+.md-typeset .admonition {
+  border-radius: var(--lz-radius);
+  font-size: .92rem;
+}
+
+/* ---------- 文章尾部的「本文不含」清单 ---------- */
+.lz-disclaimer {
+  margin-top: 2.4rem;
+  padding: 1rem 1.2rem;
+  border: 1px dashed var(--lz-border);
+  border-radius: var(--lz-radius);
+  background: var(--lz-surface);
+  font-size: .86rem;
+  color: var(--lz-muted);
+}
+
+.lz-disclaimer strong {
+  color: var(--md-default-fg-color);
+}
+
+/* ---------- 标签 chip ---------- */
+.md-typeset .lz-chip {
+  display: inline-block;
+  margin: 0 .3rem .4rem 0;
+  padding: .12rem .6rem;
+  border: 1px solid var(--lz-border);
+  border-radius: 999px;
+  font-size: .76rem;
+  color: var(--lz-muted);
+}
+
+/* ---------- 文内「待补充」占位 ---------- */
+.lz-tbd {
+  color: var(--lz-muted);
+  font-style: italic;
+}
+
+/* ---------- 窄屏 ---------- */
+@media screen and (max-width: 44em) {
+  .lz-hero { padding: 1.4rem 1.2rem; }
+  .lz-hero h1 { font-size: 1.6rem; }
+  .lz-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- 技术栈全书：卷首页与章头 ---------- */
+.lz-book-header {
+  padding: 1rem 1.2rem;
+  margin: 1.2rem 0 1.6rem;
+  border: 1px solid var(--lz-border);
+  border-left: 4px solid var(--lz-accent);
+  border-radius: var(--lz-radius);
+  background: var(--lz-surface);
+  font-size: .9rem;
+}
+
+.lz-book-header strong {
+  color: var(--md-default-fg-color);
+}
+
+.lz-part-title {
+  margin-top: 1.8rem;
+  padding: .45rem .8rem;
+  border-left: 3px solid var(--lz-accent);
+  background: var(--lz-surface);
+  font-weight: 600;
+}
+
+.lz-toc-table td:first-child {
+  white-space: nowrap;
+  color: var(--lz-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Mermaid 图表 ---------- */
+/* 渲染前是 pre.mermaid，Material 渲染后替换为带 shadow DOM 的 div.mermaid；
+   SVG 在 shadow root 内，外部选择器无法命中，因此样式统一加在容器上。 */
+pre.mermaid,
+div.mermaid {
+  text-align: center;
+  margin: 1.4rem 0 1.6rem;
+  padding: 1rem .8rem;
+  border: 1px solid var(--lz-border);
+  border-radius: var(--lz-radius);
+  background: var(--lz-surface);
+  overflow-x: auto;
+}

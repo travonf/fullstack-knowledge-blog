@@ -1,0 +1,132 @@
+---
+title: 首页
+description: 技术栈全书：计算机系统、网络、存储、虚拟化、数据库、中间件、容器、前端、后端与可靠性治理的分卷教材
+date: 2026-12-07
+tags:
+  - 站内
+  - 总览
+---
+
+<div class="lz-hero" markdown="1">
+# 技术栈全书
+
+## 不是「全栈速成」，而是十条技术栈的系统拆解
+
+从机器指令、网络包、磁盘块、虚拟机、查询计划，一路写到组件状态、服务不变量、容器编排与线上治理。每卷独立成书，按编和章组织。
+
+<span class="lz-meta">10 卷 · 40 编 · 200 章 · 按书编写</span>
+</div>
+
+## 这套书解决什么问题
+
+之前那版把「全栈」理解成从浏览器到数据库的一条 Web 请求链，范围太窄。现在的结构按**技术栈本身**划分：每一卷有自己的第一性原理、分层模型、核心机制、工程权衡、故障边界、实验方法和术语体系。
+
+| 维度 | 旧版 | 现在 |
+| --- | --- | --- |
+| 组织单位 | 单篇入门短文 | 卷 → 编 → 章 → 节 |
+| 覆盖范围 | Web 请求链 | 计算、网络、存储、虚拟化、数据、中间件、容器、前后端、治理 |
+| 内容深度 | 类比 + 最小例子 | 心智模型 + 机制拆解 + 参数权衡 + 故障模式 + 实验 |
+| 阅读方式 | 线性列表 | 每卷独立目录，卷间有依赖图和多角色路线 |
+
+## 技术栈全景
+
+```mermaid
+flowchart TD
+    subgraph BASE [底层机制]
+        SYS["计算机系统基础"]
+        NET["计算机网络"]
+        STO["存储系统"]
+    end
+    subgraph PLAT [平台与运行]
+        VIR["虚拟化与云基础设施"]
+        CT["容器与编排"]
+    end
+    subgraph DATA [数据与集成]
+        DB["数据库系统"]
+        MW["分布式中间件"]
+    end
+    subgraph APP [应用与交付]
+        FE["前端工程"]
+        BE["后端工程"]
+    end
+    GOV["可靠性 · 安全 · 平台治理"]
+    BASE --> PLAT
+    BASE --> DATA
+    PLAT --> APP
+    DATA --> APP
+    GOV -.-> BASE
+    GOV -.-> PLAT
+    GOV -.-> DATA
+    GOV -.-> APP
+```
+
+十卷分四组：底层机制提供资源与语义，平台组把资源池化，数据组处理状态与集成，应用组面向交付；治理卷横切全部。每一章都配有主链路、状态、时序与权衡图，用来把「机制在哪一段」画出来。
+
+## 十卷入口
+
+<div class="lz-grid">
+<a class="lz-card" href="books/systems/index.md">
+  <h3>第 I 卷 · 计算机系统基础</h3>
+  <p>从晶体管抽象到进程与内核。硬件、编译、进程、内存、文件与 I/O 组成的单机计算底座。</p>
+  <span class="lz-count">4 编 · 20 章</span>
+</a>
+<a class="lz-card" href="books/network/index.md">
+  <h3>第 II 卷 · 计算机网络</h3>
+  <p>从比特流到全球路由。链路、网络、传输、应用与自治系统之间的协议协作。</p>
+  <span class="lz-count">4 编 · 20 章</span>
+</a>
+<a class="lz-card" href="books/storage/index.md">
+  <h3>第 III 卷 · 存储系统</h3>
+  <p>从介质到持久数据。介质、块层、文件系统、阵列、分布式存储与数据保护。</p>
+  <span class="lz-count">4 编 · 20 章</span>
+</a>
+<a class="lz-card" href="books/virtualization/index.md">
+  <h3>第 IV 卷 · 虚拟化与云基础设施</h3>
+  <p>从一台物理机到资源池。Hypervisor、虚拟机、设备直通、资源池、镜像与多租户。</p>
+  <span class="lz-count">4 编 · 20 章</span>
+</a>
+<a class="lz-card" href="books/database/index.md">
+  <h3>第 V 卷 · 数据库系统</h3>
+  <p>从关系模型到分布式事务。关系模型、查询优化、索引、事务、日志、复制与分区。</p>
+  <span class="lz-count">4 编 · 20 章</span>
+</a>
+<a class="lz-card" href="books/middleware/index.md">
+  <h3>第 VI 卷 · 分布式中间件</h3>
+  <p>从一次调用到全局协调。服务通信、异步消息、协调、数据访问与流量治理。</p>
+  <span class="lz-count">4 编 · 20 章</span>
+</a>
+<a class="lz-card" href="books/containers/index.md">
+  <h3>第 VII 卷 · 容器与编排</h3>
+  <p>从进程隔离到声明式平台。Linux 隔离机制、OCI 镜像、容器运行时、Kubernetes 与平台工程。</p>
+  <span class="lz-count">4 编 · 20 章</span>
+</a>
+<a class="lz-card" href="books/frontend/index.md">
+  <h3>第 VIII 卷 · 前端工程</h3>
+  <p>从文档模型到应用平台。浏览器架构、语言运行时、组件模型、构建工具链与体验工程。</p>
+  <span class="lz-count">4 编 · 20 章</span>
+</a>
+<a class="lz-card" href="books/backend/index.md">
+  <h3>第 IX 卷 · 后端工程</h3>
+  <p>从网络字节到领域不变量。运行时、网络服务、数据访问、领域逻辑、集成与质量保障。</p>
+  <span class="lz-count">4 编 · 20 章</span>
+</a>
+<a class="lz-card" href="books/reliability/index.md">
+  <h3>第 X 卷 · 可靠性、安全与平台治理</h3>
+  <p>从能运行到敢交付。指标日志追踪、身份与密钥、CI/CD、韧性工程、SRE 与治理。</p>
+  <span class="lz-count">4 编 · 20 章</span>
+</a>
+</div>
+
+## 怎么开始
+
+- 想看完整目录：[书库总目](catalog.md)
+- 想按角色选路线：[阅读路径](learning-path.md)
+- 想理解编写方式：[关于本书系](about.md)
+- 想新增一章：[章节编写规范](guide/index.md)
+
+!!! tip "推荐起点"
+    如果没有明确目标，从 [第 I 卷 · 计算机系统基础](books/systems/index.md) 开始。它提供后面九卷反复使用的分层、状态、边界与故障域语言。
+
+## 全书统一章法
+
+每一章都包含：章内导航、心智模型、机制拆解、参数权衡、最小例子、故障边界、工程检查清单、动手实验、常见误区、练习与答案、小结、术语表、延伸阅读。章节之间用上一章/下一章连接，卷与卷之间用并行阅读链接交叉引用。
