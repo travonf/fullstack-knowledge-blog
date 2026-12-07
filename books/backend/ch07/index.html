@@ -12205,15 +12205,15 @@
 </table>
 <p>故障排查最忌「看到一个现象就跳到结论」。正确顺序是先按链路分段，再逐段确认：上游是否发出、中间层是否接收、状态是否改变、下游是否确认。每个请求都开一个大事务；外部调用与长等待不应占着数据库锁。</p>
 <h2 id="6">6. 工程检查清单<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
-<ul>
-<li>[ ] 明确定义 事务边界与并发控制 的输入格式、最大规模与超时边界。</li>
-<li>[ ] 写清状态归属：谁创建、谁更新、谁负责清理。</li>
-<li>[ ] 为正常路径、边界路径和失败路径分别留下可观测证据。</li>
-<li>[ ] 检查 node 是否覆盖了本章的关键指标。</li>
-<li>[ ] 评估参数变化对吞吐、尾延迟、恢复时间与成本的同时影响。</li>
-<li>[ ] 确认失败时不会把局部错误放大成全局重试风暴。</li>
-<li>[ ] 在测试环境复现至少一种故障，并验证回滚或恢复步骤。</li>
-<li>[ ] 把结论写进设计文档，注明版本、环境与测量方法。</li>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 明确定义 事务边界与并发控制 的输入格式、最大规模与超时边界。</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 写清状态归属：谁创建、谁更新、谁负责清理。</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 为正常路径、边界路径和失败路径分别留下可观测证据。</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 检查 node 是否覆盖了本章的关键指标。</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 评估参数变化对吞吐、尾延迟、恢复时间与成本的同时影响。</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 确认失败时不会把局部错误放大成全局重试风暴。</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 在测试环境复现至少一种故障，并验证回滚或恢复步骤。</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 把结论写进设计文档，注明版本、环境与测量方法。</li>
 </ul>
 <h2 id="7">7. 动手实验<a class="headerlink" href="#7" title="Permanent link">&para;</a></h2>
 <p><strong>实验目标</strong>：对同一资源并发提交，比较无锁、乐观锁与数据库事务三种结果。</p>
