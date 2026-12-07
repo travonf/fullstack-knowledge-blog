@@ -67,6 +67,9 @@ markdown_extensions:
       anchor_linenums: true
   - pymdownx.tabbed:
       alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true  # 推荐开启，配合 Material 等主题渲染出美观的样式
+      clickable_checkbox: false  # 设为 true 可允许在网页上临时点击勾选（不保存状态）
 
 extra_javascript:
   - assets/javascripts/mermaid.min.js
