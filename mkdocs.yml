@@ -1,7 +1,7 @@
 # 技术栈全书 · 分卷系统教程
 
 site_name: 技术栈全书 | 分卷系统教程
-site_description: 覆盖计算机系统、网络、存储、虚拟化、数据库、中间件、容器、前后端工程、人工智能与可靠性治理的分卷教材
+site_description: 覆盖计算机系统、网络、存储、虚拟化、数据库、中间件、容器、前后端工程、人工智能、混沌工程与可靠性治理的分卷教材
 site_author: 技术栈全书编委会
 site_url: ""
 copyright: "技术栈全书 · 示例用于建立系统理解，生产使用请以官方文档与实际环境为准"
@@ -376,3 +376,29 @@ nav:
           - "第 18 章 · 连续批处理、调度与容量": books/ai/ch18.md
           - "第 19 章 · RAG、工具调用与 Agent 编排": books/ai/ch19.md
           - "第 20 章 · 评测、对齐、安全与漂移治理": books/ai/ch20.md
+  - 第 XII 卷 · 混沌工程:
+      - 本书首页: books/chaos/index.md
+      - 第一编 · 稳态、假设与故障模型:
+          - "第 01 章 · 稳态与可观测基线": books/chaos/ch01.md
+          - "第 02 章 · 故障域与爆炸半径": books/chaos/ch02.md
+          - "第 03 章 · 从直觉到可证伪假设": books/chaos/ch03.md
+          - "第 04 章 · 故障注入的分类与边界": books/chaos/ch04.md
+          - "第 05 章 · 依赖图与关键路径": books/chaos/ch05.md
+      - 第二编 · 实验设计与注入机制:
+          - "第 06 章 · 实验结构：假设、对照组与判定": books/chaos/ch06.md
+          - "第 07 章 · 注入点选择与分层": books/chaos/ch07.md
+          - "第 08 章 · 资源类故障：CPU、内存、磁盘与 IO": books/chaos/ch08.md
+          - "第 09 章 · 网络类故障：延迟、丢包、分区与乱序": books/chaos/ch09.md
+          - "第 10 章 · 进程、时钟与依赖故障": books/chaos/ch10.md
+      - 第三编 · 平台、编排与安全护栏:
+          - "第 11 章 · 实验编排与调度": books/chaos/ch11.md
+          - "第 12 章 · 流量切分、影子与金丝雀": books/chaos/ch12.md
+          - "第 13 章 · 自动停止与人工急停": books/chaos/ch13.md
+          - "第 14 章 · 指标采集与结论判定": books/chaos/ch14.md
+          - "第 15 章 · 环境隔离与实验可重复性": books/chaos/ch15.md
+      - 第四编 · 组织实践与韧性治理:
+          - "第 16 章 · 游戏日与演练设计": books/chaos/ch16.md
+          - "第 17 章 · 生产实验的审批与沟通": books/chaos/ch17.md
+          - "第 18 章 · 从实验到改进项的闭环": books/chaos/ch18.md
+          - "第 19 章 · 韧性评分与回归基线": books/chaos/ch19.md
+          - "第 20 章 · 混沌工程与 SLO、容量、容灾的衔接": books/chaos/ch20.md
