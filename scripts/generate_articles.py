@@ -737,7 +737,9 @@ def rewrite_config():
             "extra_css:\n",
             "extra_javascript:\n  - assets/javascripts/mermaid.min.js\n\nextra_css:\n",
         )
-    MKDOCS.write_text(CONFIG_HEADER + body + "\n" + render_nav(), encoding="utf-8")
+    new_text = CONFIG_HEADER + body + "\n" + render_nav()
+    if MKDOCS.read_text(encoding="utf-8") != new_text:
+        MKDOCS.write_text(new_text, encoding="utf-8")
 
 
 CHAPTER = """---
@@ -2238,6 +2240,12 @@ def render_home():
 
 
 def cleanup():
+    """只清理旧版单篇栏目的遗留目录；已生成的卷目录一律不动。
+
+    以前这里会 rmtree(docs/books) 后整库重建，新增一卷等于把其余卷全部删掉重写，
+    mtime 全被翻新，mkdocs serve 还会撞见「目录被清空」的瞬间并刷出大量 nav 警告。
+    现在改为：卷内文件按需写入，最后只清理本次未生成的孤立章节（见 prune_books）。
+    """
     for name in ("frontend", "backend", "database", "deployment", "engineering"):
         old = DOCS / name
         if old.exists():
@@ -2245,10 +2253,21 @@ def cleanup():
     old_template = DOCS / "guide" / "article-template.md"
     if old_template.exists():
         old_template.unlink()
-    if BOOKS_ROOT.exists():
-        shutil.rmtree(BOOKS_ROOT)
     BOOKS_ROOT.mkdir(parents=True, exist_ok=True)
     (DOCS / "guide").mkdir(parents=True, exist_ok=True)
+
+
+def prune_books(expected):
+    """删除本次没有生成的孤立章节，只动 docs/books 下的 .md 与空目录。"""
+    removed = []
+    for path in sorted(BOOKS_ROOT.rglob("*.md")):
+        if path.resolve() not in expected:
+            removed.append(path.relative_to(BOOKS_ROOT))
+            path.unlink()
+    for folder in sorted(BOOKS_ROOT.rglob("*"), key=lambda p: len(p.parts), reverse=True):
+        if folder.is_dir() and not any(folder.iterdir()):
+            folder.rmdir()
+    return removed
 
 
 def append_css():
@@ -2265,30 +2284,46 @@ def append_css():
 
 
 def write_md(path, text):
-    path.write_text(fill_marks(text), encoding="utf-8")
+    """内容有变化才落盘；返回是否真的写了。"""
+    payload = fill_marks(text)
+    if path.exists() and path.read_text(encoding="utf-8") == payload:
+        return 0
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(payload, encoding="utf-8")
+    return 1
 
 
 def main():
     cleanup()
+    expected = set()
+    written = 0
     for b_idx, book in enumerate(BOOKS):
         folder = BOOKS_ROOT / book["key"]
         folder.mkdir(parents=True, exist_ok=True)
         chapters = flat_chapters(book)
-        write_md(folder / "index.md", render_book_index(book, b_idx))
+        idx_path = (folder / "index.md").resolve()
+        expected.add(idx_path)
+        written += write_md(idx_path, render_book_index(book, b_idx))
         for idx in range(len(chapters)):
             n = chapters[idx][2]
-            write_md(folder / f"ch{n:02d}.md", render_chapter(book, b_idx, chapters, idx))
-    write_md(DOCS / "index.md", render_home())
-    write_md(DOCS / "catalog.md", render_catalog())
-    write_md(DOCS / "about.md", ABOUT)
-    write_md(DOCS / "learning-path.md", LEARNING_PATH)
-    write_md(DOCS / "guide" / "index.md", GUIDE)
-    write_md(DOCS / "guide" / "chapter-template.md", CHAPTER_TEMPLATE)
-    write_md(README_PATH, README)
+            p = (folder / f"ch{n:02d}.md").resolve()
+            expected.add(p)
+            written += write_md(p, render_chapter(book, b_idx, chapters, idx))
+    written += write_md(DOCS / "index.md", render_home())
+    written += write_md(DOCS / "catalog.md", render_catalog())
+    written += write_md(DOCS / "about.md", ABOUT)
+    written += write_md(DOCS / "learning-path.md", LEARNING_PATH)
+    written += write_md(DOCS / "guide" / "index.md", GUIDE)
+    written += write_md(DOCS / "guide" / "chapter-template.md", CHAPTER_TEMPLATE)
+    written += write_md(README_PATH, README)
     append_css()
     rewrite_config()
+    removed = prune_books(expected)
     s = site_stats()
-    print(f"已生成 {s['books']} 卷、{s['parts']} 编、{s['chapters']} 章。")
+    print(
+        f"已生成 {s['books']} 卷、{s['parts']} 编、{s['chapters']} 章；"
+        f"写入 {written} 个变化文件，清理 {len(removed)} 个孤立文件。"
+    )
 
 
 if __name__ == "__main__":
