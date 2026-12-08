@@ -506,3 +506,29 @@ nav:
           - "第 18 章 · V8：隐藏类、内联缓存与逃逸分析": books/language/ch18.md
           - "第 19 章 · Rust：所有权、借用与零成本抽象": books/language/ch19.md
           - "第 20 章 · Go、TypeScript 与语言选型": books/language/ch20.md
+  - 第 XVII 卷 · 软件测试与质量工程:
+      - 本书首页: books/testing/index.md
+      - 第一编 · 测试的分层与依据:
+          - "第 01 章 · 测试的问题域：什么算正确": books/testing/ch01.md
+          - "第 02 章 · 测试金字塔与分层策略": books/testing/ch02.md
+          - "第 03 章 · 等价类、边界值与判定表": books/testing/ch03.md
+          - "第 04 章 · 单元测试与可测性设计": books/testing/ch04.md
+          - "第 05 章 · 集成测试：数据库与外部系统": books/testing/ch05.md
+      - 第二编 · 测试替身与契约:
+          - "第 06 章 · 测试替身：Stub、Mock、Fake 与 Spy": books/testing/ch06.md
+          - "第 07 章 · 契约测试与消费者驱动契约": books/testing/ch07.md
+          - "第 08 章 · 端到端测试与测试数据管理": books/testing/ch08.md
+          - "第 09 章 · 夹具、隔离与可重复性": books/testing/ch09.md
+          - "第 10 章 · 自动化框架与用例组织": books/testing/ch10.md
+      - 第三编 · 覆盖、性能与安全测试:
+          - "第 11 章 · 覆盖率：语句、分支与变异": books/testing/ch11.md
+          - "第 12 章 · 性能测试：负载、压力与容量": books/testing/ch12.md
+          - "第 13 章 · 稳定性测试与长尾延迟": books/testing/ch13.md
+          - "第 14 章 · SAST：静态分析能发现什么": books/testing/ch14.md
+          - "第 15 章 · DAST、渗透与依赖供应链安全": books/testing/ch15.md
+      - 第四编 · 质量门禁与缺陷治理:
+          - "第 16 章 · 缺陷生命周期与根因分析": books/testing/ch16.md
+          - "第 17 章 · 测试左移：需求与设计阶段的质量": books/testing/ch17.md
+          - "第 18 章 · 质量门禁与流水线准入": books/testing/ch18.md
+          - "第 19 章 · 测试环境、数据与可观测性": books/testing/ch19.md
+          - "第 20 章 · 质量度量、度量失真与质量文化": books/testing/ch20.md
