@@ -480,3 +480,29 @@ nav:
           - "第 18 章 · 数据治理：口径、权限与合规": books/data/ch18.md
           - "第 19 章 · OLAP 引擎与查询加速": books/data/ch19.md
           - "第 20 章 · 实时数仓与流批一体的落地": books/data/ch20.md
+  - 第 XVI 卷 · 编程语言与编译技术:
+      - 本书首页: books/language/index.md
+      - 第一编 · 语言的形式与语义:
+          - "第 01 章 · 语言的三个基本问题": books/language/ch01.md
+          - "第 02 章 · 编程范式：命令式、函数式与逻辑式": books/language/ch02.md
+          - "第 03 章 · 类型系统：静态、动态与强弱": books/language/ch03.md
+          - "第 04 章 · 类型推导与多态": books/language/ch04.md
+          - "第 05 章 · 作用域、绑定与生命周期": books/language/ch05.md
+      - 第二编 · 从源码到中间表示:
+          - "第 06 章 · 词法分析与记号流": books/language/ch06.md
+          - "第 07 章 · 语法分析与抽象语法树": books/language/ch07.md
+          - "第 08 章 · 语义分析与符号表": books/language/ch08.md
+          - "第 09 章 · 中间表示：三地址码与 SSA": books/language/ch09.md
+          - "第 10 章 · 字节码与虚拟机指令集": books/language/ch10.md
+      - 第三编 · 运行时：GC、JIT 与内存模型:
+          - "第 11 章 · 解释执行与栈式虚拟机": books/language/ch11.md
+          - "第 12 章 · 垃圾回收：标记、复制与分代": books/language/ch12.md
+          - "第 13 章 · JIT 编译与内联优化": books/language/ch13.md
+          - "第 14 章 · 内存模型与并发语义": books/language/ch14.md
+          - "第 15 章 · ABI、调用约定与 FFI": books/language/ch15.md
+      - 第四编 · 语言实现与工程选型:
+          - "第 16 章 · JVM：字节码、JIT 与生态": books/language/ch16.md
+          - "第 17 章 · CPython 运行时与 GIL": books/language/ch17.md
+          - "第 18 章 · V8：隐藏类、内联缓存与逃逸分析": books/language/ch18.md
+          - "第 19 章 · Rust：所有权、借用与零成本抽象": books/language/ch19.md
+          - "第 20 章 · Go、TypeScript 与语言选型": books/language/ch20.md
