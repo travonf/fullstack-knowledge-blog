@@ -216,3 +216,16 @@ div.mermaid {
   background: var(--lz-surface);
   overflow-x: auto;
 }
+
+/* ---------- 章末上下章导航 ---------- */
+.lz-footer-nav {
+  margin-top: 2rem;
+  padding-top: .8rem;
+  border-top: 1px solid var(--lz-border);
+  font-size: .9rem;
+  color: var(--lz-muted);
+}
+
+.lz-footer-nav a {
+  color: var(--md-typeset-a-color);
+}

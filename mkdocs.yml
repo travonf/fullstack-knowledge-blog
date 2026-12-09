@@ -1,7 +1,7 @@
 # 技术栈全书 · 分卷系统教程
 
 site_name: 技术栈全书 | 分卷系统教程
-site_description: 覆盖计算机系统、网络、存储、虚拟化、数据库、中间件、软件架构、容器、前后端工程、人工智能、混沌工程与可靠性治理的分卷教材
+site_description: 覆盖计算机系统、网络、存储、虚拟化、数据库、中间件、软件架构、容器、前后端工程、人工智能、混沌工程、可靠性治理、信息安全、API 集成架构、企业应用业务系统、UI/UX 交互设计、可观测性运维工程与 AI Agent 智能应用工程的分卷教材
 site_author: 技术栈全书编委会
 site_url: ""
 copyright: "技术栈全书 · 示例用于建立系统理解，生产使用请以官方文档与实际环境为准"
@@ -270,7 +270,7 @@ nav:
           - "第 16 章 · Helm 与 Kustomize": books/containers/ch16.md
           - "第 17 章 · HPA、VPA 与集群自动伸缩": books/containers/ch17.md
           - "第 18 章 · 升级、探针与回滚": books/containers/ch18.md
-          - "第 19 章 · 多租户、 quota 与策略": books/containers/ch19.md
+          - "第 19 章 · 多租户、配额与策略": books/containers/ch19.md
           - "第 20 章 · GitOps 与持续交付闭环": books/containers/ch20.md
   - 第 VIII 卷 · 前端工程:
       - 本书首页: books/frontend/index.md
@@ -558,3 +558,159 @@ nav:
           - "第 18 章 · 回滚、降级与数据库变更": books/devops/ch18.md
           - "第 19 章 · DORA 四项指标与它们的误用": books/devops/ch19.md
           - "第 20 章 · 平台工程与研发效能的自助服务": books/devops/ch20.md
+  - 第 XIX 卷 · 信息安全与密码学:
+      - 本书首页: books/security/index.md
+      - 第一编 · 密码学基础：保密、完整与身份:
+          - "第 01 章 · 安全的问题域：资产、威胁与信任边界": books/security/ch01.md
+          - "第 02 章 · 对称加密：分组、工作模式与密钥分发": books/security/ch02.md
+          - "第 03 章 · 非对称加密：公钥、私钥与混合加密": books/security/ch03.md
+          - "第 04 章 · 哈希与消息认证码：完整性不等于保密": books/security/ch04.md
+          - "第 05 章 · 数字签名、证书与 PKI 信任链": books/security/ch05.md
+      - 第二编 · 身份认证与授权:
+          - "第 06 章 · 身份认证：口令、多因素与凭据存储": books/security/ch06.md
+          - "第 07 章 · OAuth 2.0：授权框架与四种模式": books/security/ch07.md
+          - "第 08 章 · OIDC 与 JWT：身份令牌、声明与校验": books/security/ch08.md
+          - "第 09 章 · IAM：身份生命周期与最小权限": books/security/ch09.md
+          - "第 10 章 · RBAC、ABAC 与权限模型的取舍": books/security/ch10.md
+      - 第三编 · 通信、Web 与 API 安全:
+          - "第 11 章 · TLS 握手：证书校验、密钥协商与前向保密": books/security/ch11.md
+          - "第 12 章 · 网络安全：边界、分段与加密通道": books/security/ch12.md
+          - "第 13 章 · Web 安全：同源策略、XSS 与 CSRF": books/security/ch13.md
+          - "第 14 章 · API 安全：注入、越权与速率限制": books/security/ch14.md
+          - "第 15 章 · 密钥管理：轮换、托管与泄露响应": books/security/ch15.md
+      - 第四编 · 零信任与安全架构:
+          - "第 16 章 · 零信任：从一次认证到持续验证": books/security/ch16.md
+          - "第 17 章 · 服务身份、mTLS 与微隔离": books/security/ch17.md
+          - "第 18 章 · 安全架构：纵深防御、威胁建模与攻击面": books/security/ch18.md
+          - "第 19 章 · 检测与响应：审计日志、告警与事件处置": books/security/ch19.md
+          - "第 20 章 · 安全度量、红蓝对抗与安全文化": books/security/ch20.md
+  - 第 XX 卷 · API 设计与集成架构:
+      - 本书首页: books/api/index.md
+      - 第一编 · 接口风格：资源、过程与查询:
+          - "第 01 章 · API 的问题域：一次调用到底承诺了什么": books/api/ch01.md
+          - "第 02 章 · REST：资源、统一接口与超媒体": books/api/ch02.md
+          - "第 03 章 · RPC：IDL、桩与调用语义": books/api/ch03.md
+          - "第 04 章 · GraphQL：类型系统、查询与 N 加一": books/api/ch04.md
+          - "第 05 章 · REST、RPC 与 GraphQL 的取舍与混用": books/api/ch05.md
+      - 第二编 · 契约描述与入口分层:
+          - "第 06 章 · OpenAPI：描述文件、Schema 与机器可读契约": books/api/ch06.md
+          - "第 07 章 · Swagger 工具链：文档、Mock 与 SDK 生成": books/api/ch07.md
+          - "第 08 章 · API Gateway：路由、认证、限流与聚合": books/api/ch08.md
+          - "第 09 章 · BFF：为不同前端裁剪接口": books/api/ch09.md
+          - "第 10 章 · 网关与 BFF 的边界：谁负责编排": books/api/ch10.md
+      - 第三编 · 事件与企业集成:
+          - "第 11 章 · Webhook：回调、签名与重试": books/api/ch11.md
+          - "第 12 章 · 消息集成：事件、队列与投递语义": books/api/ch12.md
+          - "第 13 章 · ESB：集中式编排与协议转换": books/api/ch13.md
+          - "第 14 章 · iPaaS：连接器、映射与托管集成": books/api/ch14.md
+          - "第 15 章 · 同步与异步集成的取舍": books/api/ch15.md
+      - 第四编 · 生命周期与兼容性:
+          - "第 16 章 · API 生命周期：设计、发布、弃用与下线": books/api/ch16.md
+          - "第 17 章 · 版本管理：路径、请求头与并行运行": books/api/ch17.md
+          - "第 18 章 · 服务契约：生产者与消费者各自的验证责任": books/api/ch18.md
+          - "第 19 章 · 兼容性：破坏性变更与演进规则": books/api/ch19.md
+          - "第 20 章 · 集成架构治理：目录、可观测性与变更成本": books/api/ch20.md
+  - 第 XXI 卷 · 企业应用与业务系统:
+      - 本书首页: books/enterprise/index.md
+      - 第一编 · 业务系统家族：记录、计划与执行:
+          - "第 01 章 · 企业应用的问题域：技术能力到业务闭环": books/enterprise/ch01.md
+          - "第 02 章 · ERP：主数据、财务与跨模块一致性": books/enterprise/ch02.md
+          - "第 03 章 · CRM：客户、线索与销售漏斗": books/enterprise/ch03.md
+          - "第 04 章 · SCM 与 MES：计划、排程与实物回写": books/enterprise/ch04.md
+          - "第 05 章 · ERP、CRM、SCM、MES 的边界与接缝": books/enterprise/ch05.md
+      - 第二编 · 流程、建模与低代码:
+          - "第 06 章 · OA 与行政审批：表单、流转与留痕": books/enterprise/ch06.md
+          - "第 07 章 · BPM：流程建模与业务规则分离": books/enterprise/ch07.md
+          - "第 08 章 · 工作流引擎：状态机、任务与补偿": books/enterprise/ch08.md
+          - "第 09 章 · 低代码与无代码：模型驱动与能力边界": books/enterprise/ch09.md
+          - "第 10 章 · 快交付的代价：影子系统、扩展与治理": books/enterprise/ch10.md
+      - 第三编 · 多租户与交易主干:
+          - "第 11 章 · 多租户 SaaS：隔离模型与租户上下文": books/enterprise/ch11.md
+          - "第 12 章 · 计费：计量、定价与账单快照": books/enterprise/ch12.md
+          - "第 13 章 · 订单：状态机、履约与幂等": books/enterprise/ch13.md
+          - "第 14 章 · 支付：渠道、对账与资金安全": books/enterprise/ch14.md
+          - "第 15 章 · 权限、组织与用户中心": books/enterprise/ch15.md
+      - 第四编 · 企业应用集成与演化:
+          - "第 16 章 · 企业应用集成：主数据与跨系统身份": books/enterprise/ch16.md
+          - "第 17 章 · 集成拓扑：点对点、总线与事件": books/enterprise/ch17.md
+          - "第 18 章 · 跨系统不变量与最终一致性": books/enterprise/ch18.md
+          - "第 19 章 · 定制、二开与升级兼容": books/enterprise/ch19.md
+          - "第 20 章 · 企业应用治理：从上线到价值验证": books/enterprise/ch20.md
+  - 第 XXII 卷 · UI/UX 与交互设计:
+      - 本书首页: books/ux/index.md
+      - 第一编 · 理解用户与组织信息:
+          - "第 01 章 · 体验的问题域：功能可用到任务可完成": books/ux/ch01.md
+          - "第 02 章 · 用户研究：访谈、观察与真实任务": books/ux/ch02.md
+          - "第 03 章 · 用户画像、场景与任务分析": books/ux/ch03.md
+          - "第 04 章 · 信息架构：组织、分类与导航": books/ux/ch04.md
+          - "第 05 章 · 可用性：可学习、效率与错误恢复": books/ux/ch05.md
+      - 第二编 · 交互与视觉语言:
+          - "第 06 章 · 交互设计：流程、状态与反馈": books/ux/ch06.md
+          - "第 07 章 · 表单、列表与确认：高频交互模式": books/ux/ch07.md
+          - "第 08 章 · UI 设计与视觉层次": books/ux/ch08.md
+          - "第 09 章 · 视觉规范：色彩、字体、间距与栅格": books/ux/ch09.md
+          - "第 10 章 · 图标、动效与感知性能": books/ux/ch10.md
+      - 第三编 · 设计系统与适配:
+          - "第 11 章 · Design System：从组件库到设计语言": books/ux/ch11.md
+          - "第 12 章 · 组件变体、API 与设计令牌": books/ux/ch12.md
+          - "第 13 章 · 设计系统的文档、治理与采纳": books/ux/ch13.md
+          - "第 14 章 · 响应式设计：断点、布局与内容优先级": books/ux/ch14.md
+          - "第 15 章 · 无障碍：语义、键盘与对比度": books/ux/ch15.md
+      - 第四编 · 原型、评估与演进:
+          - "第 16 章 · 原型设计：低保真到高保真": books/ux/ch16.md
+          - "第 17 章 · 可用性测试：任务、观察与度量": books/ux/ch17.md
+          - "第 18 章 · 体验度量：行为数据、满意度与失真": books/ux/ch18.md
+          - "第 19 章 · 设计交付与研发协作": books/ux/ch19.md
+          - "第 20 章 · 体验治理：从一次改版到持续优化": books/ux/ch20.md
+  - 第 XXIII 卷 · 可观测性与运维工程:
+      - 本书首页: books/observability/index.md
+      - 第一编 · 三类遥测信号与统一语义:
+          - "第 01 章 · 可观测性的问题域：大盘全绿到能回答没预见的问题": books/observability/ch01.md
+          - "第 02 章 · Metrics：计数器、测量值与直方图": books/observability/ch02.md
+          - "第 03 章 · Logs：结构化事件、级别与上下文": books/observability/ch03.md
+          - "第 04 章 · Traces：跨度、追踪上下文与因果链": books/observability/ch04.md
+          - "第 05 章 · 三类信号的边界与关联：一次请求怎么对上": books/observability/ch05.md
+      - 第二编 · 采集管道与指标后端:
+          - "第 06 章 · OpenTelemetry：语义约定与接口分层": books/observability/ch06.md
+          - "第 07 章 · OTel Collector：接收、处理与导出管道": books/observability/ch07.md
+          - "第 08 章 · Prometheus：拉取模型、时序库与查询": books/observability/ch08.md
+          - "第 09 章 · Grafana：面板、变量与告警规则": books/observability/ch09.md
+          - "第 10 章 · 基数、采样与遥测成本：观测系统自己的容量": books/observability/ch10.md
+      - 第三编 · 日志检索、链路与剖析:
+          - "第 11 章 · ELK：解析、索引与检索代价": books/observability/ch11.md
+          - "第 12 章 · Loki：标签索引与日志流": books/observability/ch12.md
+          - "第 13 章 · 日志与链路关联：追踪标识的贯穿": books/observability/ch13.md
+          - "第 14 章 · APM：服务拓扑与根因候选": books/observability/ch14.md
+          - "第 15 章 · Profiling：CPU、堆、锁与持续剖析": books/observability/ch15.md
+      - 第四编 · 服务目标与故障治理:
+          - "第 16 章 · SLI：从用户视角挑一个能证伪的指标": books/observability/ch16.md
+          - "第 17 章 · SLO、SLA 与错误预算：把可用性写成可消耗的量": books/observability/ch17.md
+          - "第 18 章 · 告警设计：症状、降噪与值班负担": books/observability/ch18.md
+          - "第 19 章 · 事件管理：分级、指挥与时间线": books/observability/ch19.md
+          - "第 20 章 · 故障治理：复盘、行动项与可观测性债务": books/observability/ch20.md
+  - 第 XXIV 卷 · AI Agent 与智能应用工程:
+      - 本书首页: books/agents/index.md
+      - 第一编 · 上下文与模型接口:
+          - "第 01 章 · 智能应用的问题域：从一次模型调用到自主执行": books/agents/ch01.md
+          - "第 02 章 · Prompt Engineering：指令、示例与约束的分工": books/agents/ch02.md
+          - "第 03 章 · Context Engineering：上下文不是把提示词变长": books/agents/ch03.md
+          - "第 04 章 · 上下文窗口、预算与压缩": books/agents/ch04.md
+          - "第 05 章 · 结构化输出、模型接口与失败语义": books/agents/ch05.md
+      - 第二编 · 检索增强与工具执行:
+          - "第 06 章 · RAG：把知识放在参数之外": books/agents/ch06.md
+          - "第 07 章 · 切分、嵌入与召回质量": books/agents/ch07.md
+          - "第 08 章 · 向量数据库：索引、相似度与过滤": books/agents/ch08.md
+          - "第 09 章 · Function Calling 与 Tool Use：从文本到动作": books/agents/ch09.md
+          - "第 10 章 · 工具契约、幂等与失败重试": books/agents/ch10.md
+      - 第三编 · 运行时、协作与记忆:
+          - "第 11 章 · Agent Runtime 与 Harness：循环在哪里停下": books/agents/ch11.md
+          - "第 12 章 · 规划、反思与终止条件": books/agents/ch12.md
+          - "第 13 章 · Memory：短期、长期与写入策略": books/agents/ch13.md
+          - "第 14 章 · 知识管理：记忆污染、冲突与遗忘": books/agents/ch14.md
+          - "第 15 章 · 多 Agent 协作：角色、消息与收敛": books/agents/ch15.md
+      - 第四编 · 评估、协议与治理:
+          - "第 16 章 · Agent 评估：从答案对错到轨迹对错": books/agents/ch16.md
+          - "第 17 章 · 观测与追踪：把一次运行变成可复核证据": books/agents/ch17.md
+          - "第 18 章 · MCP：工具与上下文的开放接口": books/agents/ch18.md
+          - "第 19 章 · A2A 与 Agent 工作流：跨系统编排": books/agents/ch19.md
+          - "第 20 章 · 权限、成本与治理：自主性的边界": books/agents/ch20.md
